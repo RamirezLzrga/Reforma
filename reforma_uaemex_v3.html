@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reforma Ley · UAEMéx</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══════ TOKENS ═══════ */
+:root{
+  --bg:#f5f4f0;--sur:#fff;--sur2:#f0efeb;--bdr:rgba(0,0,0,.09);--bdr2:rgba(0,0,0,.15);
+  --tx:#141210;--tx2:#4a4640;--tx3:#8a8480;
+  --ac:#1a5c38;--ac2:#2d7a52;--ac3:#e6f4ec;
+  --go:#b07d1a;--go2:#f0c040;--go3:#fdf6e0;
+  --rd:#c0362a;--rd-bg:#fdf1f0;
+  --bl:#1a56a8;--bl-bg:#eef4fd;
+  --sw:252px;--th:56px;
+  --r1:6px;--r2:10px;--r3:16px;--r4:22px;
+  --s1:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --s2:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --s3:0 16px 48px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);
+  --t:.18s ease;
+}
+[data-theme="dark"]{
+  --bg:#0e0e0c;--sur:#1a1916;--sur2:#222220;--bdr:rgba(255,255,255,.08);--bdr2:rgba(255,255,255,.14);
+  --tx:#f0ede8;--tx2:#a0988e;--tx3:#605850;
+  --ac:#4caf7a;--ac2:#6dc994;--ac3:rgba(76,175,122,.12);
+  --go:#e8b840;--go2:#f5cc60;--go3:rgba(232,184,64,.1);
+  --rd:#f07060;--rd-bg:rgba(240,112,96,.1);
+  --bl:#5b9cf6;--bl-bg:rgba(91,156,246,.1);
+  --s3:0 20px 60px rgba(0,0,0,.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px;line-height:1.55;transition:background var(--t),color var(--t);-webkit-font-smoothing:antialiased}
+
+/* ═══════ SCREEN TRANSITIONS ═══════ */
+.screen{display:none}
+.screen.on{display:flex;flex-direction:column}
+#sw{display:flex;flex-direction:column}
+#sl,#sa,#sadmin,#appuser,#appadmin{display:none}
+
+/* ═══════════════════════════════════════
+   WELCOME SCREEN
+═══════════════════════════════════════ */
+#sw{min-height:100vh;background:var(--ac);position:relative;overflow:hidden;flex-direction:column}
+.wl-geo{position:absolute;inset:0;pointer-events:none}
+.wl-geo::before{content:'';position:absolute;top:-140px;right:-140px;width:640px;height:640px;border-radius:50%;border:80px solid rgba(255,255,255,.04)}
+.wl-geo::after{content:'';position:absolute;bottom:-100px;left:-100px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.04)}
+.wl-geo-c{position:absolute;top:35%;left:60%;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.wl-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+.wl-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:28px 52px}
+.wl-brand{display:flex;align-items:center;gap:12px}
+.wl-brand-icon{width:40px;height:40px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.wl-brand-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:white;line-height:1.1}
+.wl-brand-name small{display:block;font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.wl-nav-right{display:flex;align-items:center;gap:8px}
+.wl-theme-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:var(--r2);background:rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--t);color:white}
+.wl-theme-btn:hover{background:rgba(255,255,255,.15)}
+.wl-body{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 52px;position:relative;z-index:2}
+.wl-center{max-width:700px;width:100%;text-align:center}
+.wl-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.75);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:28px}
+.wl-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--go2)}
+.wl-center h1{font-family:'Cormorant Garamond',serif;font-size:78px;font-weight:600;color:white;line-height:.92;letter-spacing:-2px;margin-bottom:22px}
+.wl-center h1 em{font-style:italic;color:var(--go2)}
+.wl-center p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.7;max-width:460px;margin:0 auto 44px}
+.wl-buttons{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.wl-btn-main{display:inline-flex;align-items:center;gap:12px;background:white;color:var(--ac);padding:14px 30px;border-radius:var(--r4);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all var(--t);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.wl-btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(0,0,0,.28)}
+.wl-btn-main:active{transform:translateY(0)}
+.wl-btn-arrow{width:26px;height:26px;background:var(--ac3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform var(--t)}
+.wl-btn-main:hover .wl-btn-arrow{transform:translateX(3px)}
+.wl-btn-admin{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);padding:14px 24px;border-radius:var(--r4);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all var(--t)}
+.wl-btn-admin:hover{background:rgba(255,255,255,.14);color:white;border-color:rgba(255,255,255,.3)}
+.wl-footer{position:relative;z-index:2;padding:22px 52px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07)}
+.wl-footer-txt{font-size:11px;color:rgba(255,255,255,.3)}
+.wl-steps{display:flex;align-items:center;gap:6px}
+.wl-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all var(--t)}
+.wl-dot.on{background:white;width:20px;border-radius:4px}
+
+/* ═══════════════════════════════════════
+   LOGIN SCREENS (shared layout)
+═══════════════════════════════════════ */
+.login-shell{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+
+/* Left panel */
+.lp-left{background:var(--ac);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:52px 56px;overflow:hidden}
+.lp-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lp-geo::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;border:64px solid rgba(255,255,255,.05)}
+.lp-geo::after{content:'';position:absolute;bottom:60px;left:-60px;width:280px;height:280px;border-radius:50%;border:44px solid rgba(255,255,255,.04)}
+.lp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
+.lp-badge{position:absolute;top:44px;left:52px;display:flex;align-items:center;gap:10px;z-index:2}
+.lp-badge-icon{width:38px;height:38px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.lp-badge-txt{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.lp-content{position:relative;z-index:2}
+.lp-chip{display:inline-block;background:var(--go2);color:#3a2800;font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:18px}
+.lp-content h1{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:600;line-height:1.0;color:white;margin-bottom:14px;letter-spacing:-1px}
+.lp-content p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.65;max-width:300px}
+.lp-stats{display:flex;gap:22px;margin-top:38px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:2}
+.lp-stat-n{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:white;line-height:1}
+.lp-stat-l{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+
+/* admin left variant */
+.lp-left.admin-mode{background:#0f172a}
+.lp-left.admin-mode .lp-chip{background:#3b82f6;color:white}
+
+/* Right panel */
+.lp-right{background:var(--sur);display:flex;align-items:center;justify-content:center;padding:48px 60px;position:relative;transition:background var(--t)}
+.lp-back{position:absolute;top:24px;left:24px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--tx3);cursor:pointer;border:none;background:none;font-family:inherit;transition:color var(--t);padding:6px 10px;border-radius:var(--r1)}
+.lp-back:hover{color:var(--ac);background:var(--ac3)}
+.lp-theme{position:absolute;top:24px;right:24px;width:38px;height:38px;border:1px solid var(--bdr2);border-radius:var(--r2);background:var(--sur2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--t);color:var(--tx2)}
+.lp-theme:hover{background:var(--ac3);color:var(--ac)}
+.lf{width:100%;max-width:360px}
+.lf-eye{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ac);margin-bottom:7px}
+.lf-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--tx);margin-bottom:5px;letter-spacing:-.5px}
+.lf-sub{font-size:13px;color:var(--tx3);margin-bottom:32px}
+
+.lf-lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);margin-bottom:7px}
+.seg{display:flex;background:var(--sur2);border:1px solid var(--bdr);border-radius:var(--r2);padding:3px;gap:2px;margin-bottom:26px}
+.seg-btn{flex:1;padding:8px 4px;border:none;border-radius:var(--r1);background:transparent;font-family:inherit;font-size:11.5px;font-weight:500;color:var(--tx3);cursor:pointer;transition:all var(--t);text-align:center;line-height:1.3}
+.seg-btn .seg-icon{font-size:15px;display:block;margin-bottom:2px}
+.seg-btn.on{background:var(--sur);color:var(--ac);font-weight:600;box-shadow:var(--s1);border:1px solid var(--bdr2)}
+
+.cap-row{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.cap-tile{background:var(--sur2);border:1px solid var(--bdr2);border-radius:var(--r2);padding:9px 14px;font-family:'Courier New',monospace;font-size:22px;font-weight:700;color:var(--ac);letter-spacing:7px;user-select:none;position:relative;overflow:hidden;flex-shrink:0}
+.cap-tile::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-48deg,transparent,transparent 3px,rgba(0,0,0,.03) 3px,rgba(0,0,0,.03) 4px)}
+.btn-rel{width:36px;height:36px;flex-shrink:0;border:1px solid var(--bdr2);border-radius:var(--r1);background:var(--sur2);color:var(--tx3);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.btn-rel:hover{color:var(--ac);border-color:var(--ac);background:var(--ac3)}
+.lf-inp{flex:1;height:38px;border:1px solid var(--bdr2);border-radius:var(--r1);background:var(--sur);color:var(--tx);font-family:inherit;font-size:13px;padding:0 12px;outline:none;transition:all var(--t)}
+.lf-inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
+.lf-inp::placeholder{color:var(--tx3)}
+.lf-inp-full{width:100%;height:38px;border:1px solid var(--bdr2);border-radius:var(--r1);background:var(--sur);color:var(--tx);font-family:inherit;font-size:13px;padding:0 12px;outline:none;transition:all var(--t);margin-bottom:12px}
+.lf-inp-full:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
+.lf-inp-full::placeholder{color:var(--tx3)}
+.btn-enter{width:100%;height:44px;background:var(--ac);color:#fff;border:none;border-radius:var(--r2);font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--t)}
+.btn-enter:hover{filter:brightness(1.08)}
+.btn-enter:active{transform:scale(.99)}
+.btn-enter.admin-btn{background:#1e3a8a}
+.btn-enter.admin-btn:hover{background:#1d4ed8}
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--tx3);font-size:11.5px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr2)}
+.btn-ms{width:100%;height:44px;background:var(--sur);color:var(--tx);border:1.5px solid var(--bdr2);border-radius:var(--r2);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all var(--t)}
+.btn-ms:hover{border-color:#0078d4;color:#0078d4;background:var(--sur2)}
+.lf-note{margin-top:14px;font-size:11px;color:var(--tx3);text-align:center}
+
+/* Admin login extras */
+.admin-shield{width:56px;height:56px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px;box-shadow:0 8px 24px rgba(37,99,235,.35)}
+.admin-warning{background:var(--bl-bg);border:1px solid rgba(91,156,246,.25);border-radius:var(--r2);padding:12px 14px;font-size:12px;color:var(--bl);margin-bottom:20px;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+
+/* ═══════════════════════════════════════
+   APP SHELLS
+═══════════════════════════════════════ */
+.app-shell{display:grid;grid-template-rows:var(--th) 1fr;grid-template-columns:var(--sw) 1fr;min-height:100vh}
+
+/* TOPBAR */
+.topbar{grid-column:1/-1;height:var(--th);background:var(--sur);border-bottom:1px solid var(--bdr);display:flex;align-items:center;position:sticky;top:0;z-index:200;transition:background var(--t)}
+.tb-brand{width:var(--sw);height:100%;display:flex;align-items:center;gap:10px;padding:0 18px;border-right:1px solid var(--bdr);flex-shrink:0}
+.tb-brand-icon{width:30px;height:30px;background:var(--ac);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.tb-brand-icon.admin-icon{background:#1e3a8a}
+.tb-brand-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--tx);line-height:1.1}
+.tb-brand-name small{display:block;font-family:'Outfit',sans-serif;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--tx3)}
+.tb-center{flex:1;display:flex;align-items:center;padding:0 20px;gap:10px}
+.tb-search{display:flex;align-items:center;gap:7px;background:var(--sur2);border:1px solid var(--bdr);border-radius:20px;padding:0 13px;height:32px;max-width:300px;width:100%;transition:all var(--t)}
+.tb-search:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
+.tb-search input{border:none;background:none;font-family:inherit;font-size:12.5px;color:var(--tx);outline:none;flex:1}
+.tb-search input::placeholder{color:var(--tx3)}
+.tb-right{display:flex;align-items:center;gap:5px;padding:0 14px}
+.tb-icon{width:32px;height:32px;border:1px solid var(--bdr);border-radius:var(--r1);background:transparent;color:var(--tx2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.tb-icon:hover{background:var(--sur2);color:var(--ac)}
+.tb-user{display:flex;align-items:center;gap:7px;padding:4px 8px 4px 4px;border:1px solid var(--bdr);border-radius:20px;background:transparent;cursor:pointer;transition:all var(--t);position:relative}
+.tb-user:hover{background:var(--sur2);border-color:var(--bdr2)}
+.tb-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:white;flex-shrink:0}
+.tb-av.user-av{background:var(--ac)}
+.tb-av.admin-av{background:#1e3a8a}
+.tb-uname{font-size:12px;font-weight:500;color:var(--tx);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-caret{font-size:8px;color:var(--tx3)}
+
+/* DROPDOWN */
+.udd{display:none;position:absolute;right:0;top:calc(100% + 7px);width:220px;background:var(--sur);border:1px solid var(--bdr2);border-radius:var(--r3);box-shadow:var(--s3);overflow:hidden;z-index:300}
+.udd.open{display:block;animation:ddIn .15s ease}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.udd-head{padding:12px 14px;background:var(--ac3);border-bottom:1px solid var(--bdr)}
+.udd-name{font-size:12.5px;font-weight:600;color:var(--ac)}
+.udd-role{font-size:10.5px;color:var(--tx3);margin-top:2px}
+.udd-head.admin{background:var(--bl-bg)}
+.udd-head.admin .udd-name{color:var(--bl)}
+.udd-item{display:flex;align-items:center;gap:9px;padding:9px 14px;font-size:12.5px;color:var(--tx2);cursor:pointer;transition:all var(--t);border-bottom:1px solid var(--bdr)}
+.udd-item:last-child{border-bottom:none}
+.udd-item:hover{background:var(--sur2);color:var(--tx)}
+.udd-item.red{color:var(--rd)}
+.udd-item.red:hover{background:var(--rd-bg)}
+
+/* SIDEBAR */
+.sidebar{background:var(--sur);border-right:1px solid var(--bdr);padding:18px 10px;position:sticky;top:var(--th);height:calc(100vh - var(--th));overflow-y:auto;transition:background var(--t)}
+.sb-sec{margin-bottom:24px}
+.sb-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tx3);padding:0 10px;margin-bottom:4px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r2);cursor:pointer;font-size:13px;font-weight:400;color:var(--tx2);transition:all var(--t);position:relative;user-select:none}
+.sb-item:hover{background:var(--sur2);color:var(--tx)}
+.sb-item.on{background:var(--ac3);color:var(--ac);font-weight:600}
+.sb-item.on::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:2.5px;background:var(--ac);border-radius:0 2px 2px 0}
+.sb-item.admin-item.on{background:var(--bl-bg);color:var(--bl)}
+.sb-item.admin-item.on::before{background:#1e3a8a}
+.sb-icon{font-size:13px;width:17px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;min-width:18px;height:17px;padding:0 5px;background:var(--go3);color:var(--go);border:1px solid rgba(176,125,26,.18);font-size:9.5px;font-weight:700;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.sb-sep{height:1px;background:var(--bdr);margin:4px 10px 18px}
+
+/* MAIN */
+.main{background:var(--bg);overflow-y:auto;padding:28px 32px;transition:background var(--t)}
+.view{display:none;animation:fdIn .2s ease}
+.view.on{display:block}
+@keyframes fdIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.pg-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.pg-crumb{font-size:11px;color:var(--tx3);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.pg-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--tx);letter-spacing:-.5px;line-height:1.1}
+.pg-sub{font-size:12.5px;color:var(--tx3);margin-top:3px}
+
+/* CARDS */
+.card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r4);box-shadow:var(--s1);overflow:hidden;transition:background var(--t),border-color var(--t)}
+.card-top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--bdr)}
+.card-tag{display:flex;align-items:center;gap:7px}
+.card-dot{width:7px;height:7px;background:var(--ac);border-radius:50%;box-shadow:0 0 0 3px var(--ac3)}
+.card-dot.admin{background:#1e3a8a;box-shadow:0 0 0 3px var(--bl-bg)}
+.card-lbl{font-size:13px;font-weight:600;color:var(--tx)}
+
+/* STAT CARDS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r3);padding:20px 22px;box-shadow:var(--s1);transition:all var(--t);position:relative;overflow:hidden}
+.stat-card:hover{box-shadow:var(--s2);transform:translateY(-1px)}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.stat-card.green::after{background:var(--ac)}
+.stat-card.gold::after{background:var(--go2)}
+.stat-card.blue::after{background:#3b82f6}
+.stat-card.red::after{background:#ef4444}
+.stat-icon{font-size:22px;margin-bottom:12px}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;color:var(--tx);line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:11.5px;color:var(--tx3);font-weight:500}
+.stat-delta{font-size:11px;margin-top:8px;font-weight:600}
+.stat-delta.up{color:var(--ac)}
+.stat-delta.down{color:var(--rd)}
+
+/* CHARTS GRID */
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.charts-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r3);padding:20px 22px;box-shadow:var(--s1)}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chart-title{font-size:13.5px;font-weight:600;color:var(--tx)}
+.chart-sub{font-size:11px;color:var(--tx3);margin-top:2px}
+.chart-wrap{position:relative;height:240px}
+.chart-wrap-sm{position:relative;height:200px}
+.chart-wrap-pie{position:relative;height:200px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--sur2);color:var(--tx2);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;text-align:left;border-bottom:1px solid var(--bdr)}
+tbody tr{border-bottom:1px solid var(--bdr);transition:background var(--t)}
+tbody tr:hover{background:var(--sur2)}
+tbody td{padding:10px 16px;color:var(--tx2)}
+.tbl-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tbl-badge.verde{background:var(--ac3);color:var(--ac)}
+.tbl-badge.gold{background:var(--go3);color:var(--go)}
+.tbl-badge.blue{background:var(--bl-bg);color:var(--bl)}
+.tbl-badge.red{background:var(--rd-bg);color:var(--rd)}
+
+/* REPORT BUTTONS */
+.report-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.report-btn-card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r3);padding:22px;box-shadow:var(--s1);cursor:pointer;transition:all var(--t);display:flex;flex-direction:column;gap:10px}
+.report-btn-card:hover{box-shadow:var(--s2);transform:translateY(-2px);border-color:var(--bdr2)}
+.report-btn-icon{font-size:28px}
+.report-btn-title{font-size:14px;font-weight:600;color:var(--tx)}
+.report-btn-sub{font-size:11.5px;color:var(--tx3);line-height:1.5}
+.report-btn-action{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ac);margin-top:4px}
+
+/* PROGRESS BARS */
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog-lbl{font-size:12px;color:var(--tx2);min-width:140px;font-weight:500}
+.prog-bar-wrap{flex:1;height:7px;background:var(--sur2);border-radius:4px;overflow:hidden}
+.prog-bar{height:100%;border-radius:4px;transition:width 1s ease}
+.prog-val{font-size:12px;font-weight:600;color:var(--tx);min-width:36px;text-align:right}
+
+/* FORM (shared) */
+.two-pane{display:grid;grid-template-columns:250px 1fr}
+.pane-l{padding:22px;border-right:1px solid var(--bdr)}
+.pane-r{padding:22px;background:var(--bg);transition:background var(--t)}
+.fl{display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);margin-bottom:6px}
+.req{color:var(--go)}
+.fg{margin-bottom:16px}
+.fi,.fs,.fta{width:100%;border:1px solid var(--bdr2);border-radius:var(--r1);background:var(--sur);color:var(--tx);font-family:inherit;font-size:13px;padding:8px 11px;outline:none;transition:all var(--t)}
+.fs{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238a8480' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.fta{min-height:130px;resize:vertical;line-height:1.6}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
+.fi::placeholder,.fta::placeholder{color:var(--tx3)}
+.hint{background:var(--ac3);border-left:3px solid var(--ac);border-radius:0 var(--r1) var(--r1) 0;padding:11px 13px;font-size:11.5px;color:var(--ac2);line-height:1.55}
+.hint strong{display:block;margin-bottom:3px;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}
+.art-prev{border:1px solid var(--bdr2);border-radius:var(--r2);overflow:hidden;margin-bottom:4px}
+.art-prev-hd{background:var(--sur2);padding:7px 13px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--bdr)}
+.art-chip{background:var(--ac);color:white;font-size:9.5px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:20px;text-transform:uppercase}
+.art-prev-lbl{font-size:11px;color:var(--tx3)}
+.art-prev-body{padding:13px;font-size:12px;color:var(--tx2);line-height:1.7;background:var(--sur)}
+.upload-sec{padding:18px 22px;border-top:1px solid var(--bdr)}
+.upload-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.drop{border:1.5px dashed var(--bdr2);border-radius:var(--r2);padding:26px 18px;text-align:center;background:var(--sur2);cursor:pointer;transition:all var(--t)}
+.drop:hover{border-color:var(--ac);background:var(--ac3)}
+.drop p{font-size:12.5px;color:var(--tx3)}
+.drop strong{color:var(--ac)}
+.save-bar{padding:12px 22px;background:var(--sur);border-top:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.req-note{font-size:11px;color:var(--rd);display:flex;align-items:center;gap:4px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tc{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--bdr2);border-radius:var(--r2);background:var(--sur);cursor:pointer;font-size:11.5px;font-weight:500;color:var(--tx2);transition:all var(--t)}
+.tc:hover,.tc.on{border-color:var(--ac);color:var(--ac);background:var(--ac3)}
+.tc.on{font-weight:600}
+.tc-icon{font-size:14px}
+.report-band{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--bdr)}
+.ri{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:9px}
+.count-pill{background:var(--go3);color:var(--go);border:1px solid rgba(176,125,26,.18);font-size:10.5px;font-weight:700;font-family:'Outfit',sans-serif;padding:2px 11px;border-radius:20px}
+.search-row{display:flex;align-items:center;gap:7px;padding:11px 22px;border-bottom:1px solid var(--bdr);background:var(--sur2)}
+.sb-inner{flex:1;max-width:280px;display:flex;align-items:center;gap:6px;background:var(--sur);border:1px solid var(--bdr2);border-radius:20px;padding:0 12px;height:32px;transition:all var(--t)}
+.sb-inner:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
+.sb-inner input{border:none;background:none;font-family:inherit;font-size:12px;color:var(--tx);outline:none;flex:1}
+.sb-inner input::placeholder{color:var(--tx3)}
+.empty-st{padding:64px 24px;text-align:center}
+.empty-icon{font-size:38px;opacity:.2;margin-bottom:12px}
+.empty-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--tx2);margin-bottom:5px}
+.empty-sub{font-size:12.5px;color:var(--tx3);max-width:240px;margin:0 auto 18px}
+.pdf-chrome{background:var(--sur2);border-bottom:1px solid var(--bdr);padding:7px 14px;display:flex;align-items:center;gap:5px}
+.pdf-btn{height:26px;padding:0 8px;border:1px solid var(--bdr);border-radius:var(--r1);background:var(--sur);color:var(--tx2);font-family:inherit;font-size:11.5px;cursor:pointer;transition:all var(--t)}
+.pdf-btn:hover{background:var(--sur2);color:var(--ac)}
+.pdf-pctrl{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--tx3);padding:0 5px}
+.pdf-pi{width:32px;height:26px;text-align:center;border:1px solid var(--bdr2);border-radius:var(--r1);background:var(--sur);color:var(--tx);font-family:inherit;font-size:11.5px;outline:none}
+.pdf-sp{flex:1}
+.pdf-body{background:var(--sur2);padding:24px;min-height:380px}
+.pdf-doc{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r2);max-width:580px;margin:0 auto;padding:44px 48px;box-shadow:var(--s3)}
+.pdf-crest{text-align:center;margin-bottom:20px;font-size:34px}
+.pdf-inst{font-size:11.5px;font-weight:600;color:var(--ac);text-align:center;margin-bottom:18px}
+.pdf-gold{height:2px;background:linear-gradient(90deg,transparent,var(--go2),transparent);margin-bottom:20px}
+.pdf-doc-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;text-align:center;color:var(--tx);margin-bottom:20px;letter-spacing:.5px}
+.pdf-sec{margin-bottom:18px}
+.pdf-sec h3{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ac);margin-bottom:6px}
+.pdf-sec p,.pdf-sec li{font-size:12px;line-height:1.7;color:var(--tx2)}
+.pdf-sec ul{padding-left:16px}
+.pdf-foot{margin-top:28px;border-top:1px solid var(--bdr);padding-top:12px;text-align:center;font-size:10px;color:var(--tx3)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0 16px;height:34px;border-radius:var(--r2);border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all var(--t);white-space:nowrap}
+.btn-primary{background:var(--ac);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary.admin-primary{background:#1e3a8a}
+.btn-primary.admin-primary:hover{background:#1d4ed8}
+.btn-ghost{background:transparent;border-color:var(--bdr2);color:var(--tx2)}
+.btn-ghost:hover{background:var(--sur2);color:var(--tx)}
+.btn-danger{background:var(--rd-bg);color:var(--rd);border-color:rgba(192,54,42,.15)}
+.btn:active{transform:scale(.98)}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--sur);border:1px solid var(--bdr2);color:var(--tx);padding:11px 16px;border-radius:var(--r3);box-shadow:var(--s3);font-size:13px;font-weight:500;display:flex;align-items:center;gap:9px;transform:translateY(80px) scale(.96);opacity:0;transition:all .28s cubic-bezier(.34,1.56,.64,1);z-index:999;max-width:290px}
+.toast.show{transform:translateY(0) scale(1);opacity:1}
+.toast-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);flex-shrink:0}
+.toast-dot.admin{background:#1e3a8a}
+
+/* ADMIN BADGE */
+.admin-mode-badge{display:flex;align-items:center;gap:6px;background:var(--bl-bg);color:var(--bl);border:1px solid rgba(91,156,246,.2);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:600}
+
+.hidden{display:none!important}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+  WELCOME SCREEN
+══════════════════════════════════════════ -->
+<div id="sw">
+  <div class="wl-geo"><div class="wl-geo-c"></div></div>
+  <div class="wl-grid"></div>
+  <nav class="wl-nav">
+    <div class="wl-brand">
+      <div class="wl-brand-icon">🏛️</div>
+      <div class="wl-brand-name"><small>UAEMéx</small>Reforma a la Ley</div>
+    </div>
+    <div class="wl-nav-right">
+      <button class="wl-theme-btn" onclick="toggleTheme()"><span id="ti-w">🌙</span></button>
+    </div>
+  </nav>
+  <div class="wl-body">
+    <div class="wl-center">
+      <div class="wl-badge"><span class="wl-badge-dot"></span> Consulta Pública Universitaria · 2025</div>
+      <h1>Tu voz<br>construye la<br><em>Ley</em></h1>
+      <p>Plataforma oficial de participación ciudadana universitaria para la renovación de la Ley de la Universidad Autónoma del Estado de México.</p>
+      <div class="wl-buttons">
+        <button class="wl-btn-main" onclick="goScreen('sw','sl')">
+          Iniciar participación
+          <div class="wl-btn-arrow">→</div>
+        </button>
+        <button class="wl-btn-admin" onclick="goScreen('sw','sadmin')">
+          🔐 Acceso Administrador
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="wl-footer">
+    <span class="wl-footer-txt">Universidad Autónoma del Estado de México · © 2025</span>
+    <div class="wl-steps">
+      <div class="wl-dot on" id="dot0"></div>
+      <div class="wl-dot" id="dot1"></div>
+      <div class="wl-dot" id="dot2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  USER LOGIN
+══════════════════════════════════════════ -->
+<div id="sl" class="login-shell">
+  <div class="lp-left">
+    <div class="lp-geo"></div><div class="lp-grid"></div>
+    <div class="lp-badge"><div class="lp-badge-icon">🏛️</div><div class="lp-badge-txt">UAEMéx</div></div>
+    <div class="lp-content">
+      <div class="lp-chip">Consulta Pública 2025</div>
+      <h1>Reforma<br>a la<br>Ley</h1>
+      <p>Plataforma institucional de participación ciudadana universitaria.</p>
+      <div class="lp-stats">
+        <div><div class="lp-stat-n">8</div><div class="lp-stat-l">Ejes temáticos</div></div>
+        <div><div class="lp-stat-n">3</div><div class="lp-stat-l">Sectores</div></div>
+        <div><div class="lp-stat-n">∞</div><div class="lp-stat-l">Posibilidades</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="lp-right">
+    <button class="lp-back" onclick="goScreen('sl','sw')">← Volver</button>
+    <button class="lp-theme" onclick="toggleTheme()"><span id="ti-sl">🌙</span></button>
+    <div class="lf">
+      <div class="lf-eye">Participación ciudadana</div>
+      <div class="lf-title">Iniciar sesión</div>
+      <p class="lf-sub">Seleccione su sector y verifique el código</p>
+      <label class="lf-lbl">Sector</label>
+      <div class="seg" style="margin-bottom:26px">
+        <button class="seg-btn on" onclick="selSect(this)"><span class="seg-icon">🎓</span>Alumnado</button>
+        <button class="seg-btn" onclick="selSect(this)"><span class="seg-icon">📚</span>Académico</button>
+        <button class="seg-btn" onclick="selSect(this)"><span class="seg-icon">💼</span>Administ.</button>
+      </div>
+      <label class="lf-lbl">Verificación CAPTCHA</label>
+      <div class="cap-row">
+        <div class="cap-tile" id="capVal">6FP5</div>
+        <button class="btn-rel" onclick="reloadCap()">↻</button>
+        <input type="text" class="lf-inp" placeholder="Código">
+      </div>
+      <button class="btn-enter" onclick="doLoginUser()">Ingresar <span style="font-size:17px">→</span></button>
+      <div class="divider"><span>o continúe con</span></div>
+      <button class="btn-ms" onclick="doLoginMS()">
+        <svg width="18" height="18" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
+        Iniciar sesión con Microsoft
+      </button>
+      <p class="lf-note">Firefox o Chrome recomendado · UAEMéx © 2025</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  ADMIN LOGIN
+══════════════════════════════════════════ -->
+<div id="sadmin" class="login-shell">
+  <div class="lp-left admin-mode">
+    <div class="lp-geo"></div><div class="lp-grid"></div>
+    <div class="lp-badge"><div class="lp-badge-icon">🛡️</div><div class="lp-badge-txt" style="color:rgba(255,255,255,.55)">Panel Administración</div></div>
+    <div class="lp-content">
+      <div class="lp-chip" style="background:#3b82f6;color:white">Acceso Restringido</div>
+      <h1 style="font-size:48px">Panel de<br>Control<br>Admin</h1>
+      <p>Acceso exclusivo para administradores del sistema. Gestión de reportes, estadísticas y aportaciones.</p>
+      <div class="lp-stats">
+        <div><div class="lp-stat-n" style="color:#93c5fd">847</div><div class="lp-stat-l">Aportaciones</div></div>
+        <div><div class="lp-stat-n" style="color:#93c5fd">12</div><div class="lp-stat-l">Ejes activos</div></div>
+        <div><div class="lp-stat-n" style="color:#93c5fd">3</div><div class="lp-stat-l">Sectores</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="lp-right">
+    <button class="lp-back" onclick="goScreen('sadmin','sw')">← Volver</button>
+    <button class="lp-theme" onclick="toggleTheme()"><span id="ti-sa">🌙</span></button>
+    <div class="lf">
+      <div class="admin-shield">🛡️</div>
+      <div class="lf-eye" style="color:#1e3a8a">Administración del sistema</div>
+      <div class="lf-title">Acceso Admin</div>
+      <p class="lf-sub">Ingrese sus credenciales de administrador</p>
+      <div class="admin-warning">
+        <span style="font-size:16px;flex-shrink:0">⚠️</span>
+        <span>Este acceso está restringido al personal autorizado de la UAEMéx. Los intentos de acceso no autorizados son registrados.</span>
+      </div>
+      <label class="lf-lbl">Correo institucional</label>
+      <input type="text" class="lf-inp-full" placeholder="admin@uaemex.mx" value="admin@uaemex.mx">
+      <label class="lf-lbl">Contraseña</label>
+      <input type="password" class="lf-inp-full" placeholder="••••••••" value="••••••••">
+      <button class="btn-enter admin-btn" onclick="doLoginAdmin()" style="margin-top:4px">🔐 Ingresar al panel</button>
+      <p class="lf-note">Acceso auditable · UAEMéx — Dirección de TI</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  USER APP
+══════════════════════════════════════════ -->
+<div id="appuser" style="display:none">
+<div class="app-shell">
+  <header class="topbar">
+    <div class="tb-brand">
+      <div class="tb-brand-icon">🏛️</div>
+      <div class="tb-brand-name"><small>UAEMéx</small>Reforma a la Ley</div>
+    </div>
+    <div class="tb-center">
+      <div class="tb-search"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar artículos, temas..."></div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-icon" onclick="toggleTheme()"><span id="ti-u">🌙</span></button>
+      <div class="tb-user" onclick="toggleDD('uddU',event)">
+        <div class="tb-av user-av">VJ</div>
+        <span class="tb-uname">Vallejo Silva J.J.</span>
+        <span class="tb-caret">▾</span>
+        <div class="udd" id="uddU">
+          <div class="udd-head"><div class="udd-name">Vallejo Silva Jesús Javier</div><div class="udd-role">Personal Administrativo</div></div>
+          <div class="udd-item" onclick="goU('mis-art')"><span>⚖️</span> Mis aportaciones por artículo</div>
+          <div class="udd-item" onclick="goU('mis-tema')"><span>📋</span> Mis aportaciones por temática</div>
+          <div class="udd-item red" onclick="doLogout()"><span>🚪</span> Cerrar sesión</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="sidebar">
+    <div class="sb-sec">
+      <div class="sb-lbl">Aportaciones</div>
+      <div class="sb-item on" id="usbi-nueva" onclick="goU('nueva')"><span class="sb-icon">✏️</span> Nueva aportación</div>
+      <div class="sb-item" id="usbi-art" onclick="goU('art')"><span class="sb-icon">📄</span> Por artículo</div>
+      <div class="sb-item" id="usbi-tema" onclick="goU('tema')"><span class="sb-icon">🗂️</span> Por eje temático</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Mis registros</div>
+      <div class="sb-item" id="usbi-mis-art" onclick="goU('mis-art')"><span class="sb-icon">⚖️</span> Por artículo<span class="sb-badge">0</span></div>
+      <div class="sb-item" id="usbi-mis-tema" onclick="goU('mis-tema')"><span class="sb-icon">📊</span> Por temática<span class="sb-badge">0</span></div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Legal</div>
+      <div class="sb-item" id="usbi-priv" onclick="goU('priv')"><span class="sb-icon">🔒</span> Aviso de privacidad</div>
+    </div>
+  </nav>
+  <main class="main" id="userMain">
+    <!-- NUEVA -->
+    <div class="view on" id="uv-nueva">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Aportaciones</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Nueva</span></div><div class="pg-title">Nueva aportación</div><div class="pg-sub">Propuesta general no vinculada a un artículo</div></div></div>
+      <div class="card">
+        <div class="card-top"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Formulario</span></div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+        <div class="two-pane">
+          <div class="pane-l"><div class="fg"><label class="fl">Solicitud <span class="req">*</span></label><select class="fs"><option>Nueva aportación</option></select></div><div class="hint"><strong>¿Cuándo usarlo?</strong>Cuando desee añadir contenido que no existe en la Ley vigente.</div></div>
+          <div class="pane-r"><div class="fg"><label class="fl">Propuesta <span class="req">*</span></label><textarea class="fta" placeholder="Redacte su propuesta..."></textarea></div></div>
+        </div>
+        <div class="upload-sec"><div class="upload-title">📎 Documento (opcional)</div><div class="drop" onclick="toast('Seleccionar archivo...')"><p style="font-size:22px;margin-bottom:6px">☁️</p><p><strong>Clic</strong> o arrastre · PDF, DOCX</p></div></div>
+        <div class="save-bar"><div class="req-note">⚠ * Obligatorios</div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+      </div>
+    </div>
+    <!-- ARTÍCULO -->
+    <div class="view" id="uv-art">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Aportaciones</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Por artículo</span></div><div class="pg-title">Por artículo</div><div class="pg-sub">Modifique o derogue artículos de la Ley</div></div></div>
+      <div class="card">
+        <div class="card-top"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Por artículo</span></div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+        <div class="two-pane">
+          <div class="pane-l">
+            <div class="fg"><label class="fl">Solicitud <span class="req">*</span></label><select class="fs" id="art-tipo" onchange="onArtTipo(this.value)"><option value="">— Seleccionar —</option><option value="nueva">Nueva aportación</option><option value="mod">Modificación</option><option value="der">Derogación</option></select></div>
+            <div class="fg hidden" id="art-num-row"><label class="fl">Artículo</label><select class="fs" onchange="setArtPrev(this.value)"><option value="1">Art. 1º</option><option value="2">Art. 2º</option><option value="3">Art. 3º</option><option value="4">Art. 4º</option><option value="5">Art. 5º</option></select></div>
+          </div>
+          <div class="pane-r">
+            <div id="art-empty" style="text-align:center;padding:40px 14px;color:var(--tx3)"><div style="font-size:32px;opacity:.2;margin-bottom:9px">📄</div><div style="font-size:13px">Seleccione un tipo de solicitud</div></div>
+            <div class="hidden" id="art-prev-block"><div class="fg"><label class="fl">Texto vigente</label><div class="art-prev"><div class="art-prev-hd"><span class="art-chip" id="art-chip">Art. 1º</span><span class="art-prev-lbl">Ley UAEMéx</span></div><div class="art-prev-body" id="art-prev-txt">La Universidad Autónoma del Estado de México es un organismo público descentralizado...</div></div></div></div>
+            <div class="hidden" id="art-field-block"><div class="fg"><label class="fl" id="art-field-lbl">Propuesta <span class="req">*</span></label><textarea class="fta" id="art-fta" placeholder="Redacte el texto propuesto..."></textarea></div></div>
+          </div>
+        </div>
+        <div class="upload-sec"><div class="upload-title">📎 Documento</div><div class="drop" onclick="toast('Seleccionar archivo...')"><p style="font-size:20px;margin-bottom:5px">☁️</p><p><strong>Clic</strong> o arrastre · PDF, DOCX</p></div></div>
+        <div class="save-bar"><div class="req-note">⚠ * Obligatorios</div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+      </div>
+    </div>
+    <!-- TEMÁTICO -->
+    <div class="view" id="uv-tema">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Aportaciones</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Por eje temático</span></div><div class="pg-title">Por eje temático</div><div class="pg-sub">Seleccione el eje y presente su propuesta</div></div></div>
+      <div class="card">
+        <div class="card-top"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Por eje temático</span></div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+        <div style="padding:20px 22px;border-bottom:1px solid var(--bdr)"><label class="fl" style="margin-bottom:10px">Eje temático <span class="req">*</span></label><div class="theme-grid"><div class="tc" onclick="selTC(this)"><span class="tc-icon">🏛️</span>Autonomía y Gobernanza</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🤝</span>Derechos e Inclusión</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🎓</span>Régimen Académico</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🔬</span>Investigación</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🌐</span>Vinculación Social</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">📊</span>Transparencia</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🌿</span>Sustentabilidad</div><div class="tc" onclick="selTC(this)"><span class="tc-icon">🛡️</span>Seguridad</div></div></div>
+        <div class="two-pane">
+          <div class="pane-l"><div class="fg"><label class="fl">Solicitud <span class="req">*</span></label><select class="fs" onchange="onTemaTipo(this.value)"><option value="">— Seleccionar —</option><option value="nueva">Nueva aportación</option><option value="mod">Modificación</option><option value="der">Derogación</option></select></div></div>
+          <div class="pane-r"><div class="fg"><label class="fl" id="tema-lbl">Propuesta <span class="req">*</span></label><textarea class="fta" placeholder="Redacte su propuesta..."></textarea></div></div>
+        </div>
+        <div class="upload-sec"><div class="upload-title">📎 Documento</div><div class="drop" onclick="toast('Seleccionar archivo...')"><p style="font-size:20px;margin-bottom:5px">☁️</p><p><strong>Clic</strong> o arrastre · PDF, DOCX</p></div></div>
+        <div class="save-bar"><div class="req-note">⚠ * Obligatorios</div><button class="btn btn-primary" onclick="toast('Aportación guardada ✓')">+ Guardar</button></div>
+      </div>
+    </div>
+    <!-- MIS ARTÍCULO -->
+    <div class="view" id="uv-mis-art">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Mis registros</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Por artículo</span></div><div class="pg-title">Mis aportaciones por artículo</div></div><button class="btn btn-primary" onclick="goU('art')">+ Nueva</button></div>
+      <div class="card"><div class="report-band"><div class="ri">⚖️ &nbsp;Informe de Reformas<span class="count-pill">0</span></div><button class="btn btn-ghost" style="height:30px;font-size:12px">↻</button></div><div class="search-row"><div class="sb-inner"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar..."></div><button class="btn btn-ghost" style="height:30px;font-size:12px">Buscar</button></div><div class="empty-st"><div class="empty-icon">📋</div><div class="empty-title">Sin registros aún</div><div class="empty-sub">Sus aportaciones por artículo aparecerán aquí</div><button class="btn btn-primary" onclick="goU('art')">Registrar aportación</button></div></div>
+    </div>
+    <!-- MIS TEMÁTICA -->
+    <div class="view" id="uv-mis-tema">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Mis registros</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Por temática</span></div><div class="pg-title">Mis aportaciones por temática</div></div><button class="btn btn-primary" onclick="goU('tema')">+ Nueva</button></div>
+      <div class="card"><div class="report-band"><div class="ri">📊 &nbsp;Informe Temático<span class="count-pill">0</span></div><button class="btn btn-ghost" style="height:30px;font-size:12px">↻</button></div><div class="search-row"><div class="sb-inner"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar..."></div><button class="btn btn-ghost" style="height:30px;font-size:12px">Buscar</button></div><div class="empty-st"><div class="empty-icon">📊</div><div class="empty-title">Sin registros aún</div><div class="empty-sub">Sus aportaciones temáticas aparecerán aquí</div><button class="btn btn-primary" onclick="goU('tema')">Registrar aportación</button></div></div>
+    </div>
+    <!-- PRIVACIDAD -->
+    <div class="view" id="uv-priv">
+      <div class="pg-hd"><div><div class="pg-crumb"><span>Legal</span><span style="opacity:.4">/</span><span style="color:var(--ac)">Aviso</span></div><div class="pg-title">Aviso de privacidad</div></div><button class="btn btn-ghost" onclick="toast('Descargando...')">💾 Descargar</button></div>
+      <div class="card"><div class="pdf-chrome"><button class="pdf-btn">☰</button><button class="pdf-btn">‹</button><div class="pdf-pctrl"><input class="pdf-pi" value="1"> / 8</div><button class="pdf-btn">›</button><button class="pdf-btn">−</button><button class="pdf-btn">+</button><div class="pdf-sp"></div><button class="pdf-btn">🖨️</button><button class="pdf-btn">💾</button></div><div class="pdf-body"><div class="pdf-doc"><div class="pdf-crest">🏛️</div><div class="pdf-inst">Universidad Autónoma del Estado de México</div><div class="pdf-gold"></div><div class="pdf-doc-title">AVISO DE PRIVACIDAD INTEGRAL</div><div class="pdf-sec"><h3>I. Responsable</h3><p>Universidad Autónoma del Estado de México.</p></div><div class="pdf-sec"><h3>II. Administrador</h3><ul><li>M. en D. Hugo Edgar Chaparro Campos · Director</li><li>Dirección de Transparencia Universitaria</li></ul></div><div class="pdf-sec"><h3>III. Finalidad</h3><p>Los datos recabados se utilizarán para los fines de la consulta pública sobre la Reforma a la Ley de la UAEMéx.</p></div><div class="pdf-foot">Pág. 1 de 8 · UAEMéx 2025</div></div></div></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  ADMIN APP
+══════════════════════════════════════════ -->
+<div id="appadmin" style="display:none">
+<div class="app-shell">
+  <header class="topbar">
+    <div class="tb-brand">
+      <div class="tb-brand-icon admin-icon">🛡️</div>
+      <div class="tb-brand-name"><small>Admin Panel</small>Reforma · UAEMéx</div>
+    </div>
+    <div class="tb-center">
+      <div class="tb-search"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar aportaciones, usuarios..."></div>
+      <div class="admin-mode-badge">🛡️ Modo Administrador</div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-icon" onclick="toggleTheme()"><span id="ti-a">🌙</span></button>
+      <button class="tb-icon" onclick="toast('0 notificaciones nuevas')">🔔</button>
+      <div class="tb-user" onclick="toggleDD('uddA',event)">
+        <div class="tb-av admin-av">AD</div>
+        <span class="tb-uname">Admin UAEMéx</span>
+        <span class="tb-caret">▾</span>
+        <div class="udd" id="uddA">
+          <div class="udd-head admin"><div class="udd-name">Administrador Sistema</div><div class="udd-role">Dirección de Transparencia</div></div>
+          <div class="udd-item" onclick="goA('config')"><span>⚙️</span> Configuración</div>
+          <div class="udd-item" onclick="toast('Exportando log de auditoría...')"><span>📋</span> Log de auditoría</div>
+          <div class="udd-item red" onclick="doLogout()"><span>🚪</span> Cerrar sesión</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sb-sec">
+      <div class="sb-lbl">Principal</div>
+      <div class="sb-item admin-item on" id="asbi-dash" onclick="goA('dash')"><span class="sb-icon">📊</span> Dashboard</div>
+      <div class="sb-item admin-item" id="asbi-stats" onclick="goA('stats')"><span class="sb-icon">📈</span> Estadísticas</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Gestión</div>
+      <div class="sb-item admin-item" id="asbi-aport" onclick="goA('aport')"><span class="sb-icon">📝</span> Aportaciones<span class="sb-badge">847</span></div>
+      <div class="sb-item admin-item" id="asbi-users" onclick="goA('users')"><span class="sb-icon">👥</span> Usuarios<span class="sb-badge">1.2k</span></div>
+      <div class="sb-item admin-item" id="asbi-temas" onclick="goA('temas')"><span class="sb-icon">🗂️</span> Ejes temáticos</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Reportes</div>
+      <div class="sb-item admin-item" id="asbi-reports" onclick="goA('reports')"><span class="sb-icon">📋</span> Generar reportes</div>
+      <div class="sb-item admin-item" id="asbi-export" onclick="goA('export')"><span class="sb-icon">💾</span> Exportar datos</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Sistema</div>
+      <div class="sb-item admin-item" id="asbi-config" onclick="goA('config')"><span class="sb-icon">⚙️</span> Configuración</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="view on" id="av-dash">
+      <div class="pg-hd">
+        <div><div class="pg-crumb"><span style="color:#1e3a8a">Dashboard</span></div><div class="pg-title">Panel de Control</div><div class="pg-sub">Resumen general del proceso de consulta pública</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="toast('Actualizando datos...')">↻ Actualizar</button>
+          <button class="btn btn-primary admin-primary" onclick="toast('Generando reporte PDF...')">📥 Reporte rápido</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card green"><div class="stat-icon">📝</div><div class="stat-val">847</div><div class="stat-lbl">Total aportaciones</div><div class="stat-delta up">↑ 12% esta semana</div></div>
+        <div class="stat-card blue"><div class="stat-icon">👥</div><div class="stat-val">1,284</div><div class="stat-lbl">Usuarios registrados</div><div class="stat-delta up">↑ 8% este mes</div></div>
+        <div class="stat-card gold"><div class="stat-icon">🗂️</div><div class="stat-val">8</div><div class="stat-lbl">Ejes temáticos activos</div><div class="stat-delta" style="color:var(--tx3)">Sin cambios</div></div>
+        <div class="stat-card red"><div class="stat-icon">⏳</div><div class="stat-val">34</div><div class="stat-lbl">Aportaciones pendientes</div><div class="stat-delta down">↓ 5 desde ayer</div></div>
+      </div>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Aportaciones por semana</div><div class="chart-sub">Últimas 8 semanas</div></div><button class="btn btn-ghost" style="height:28px;font-size:11px" onclick="toast('Descargando gráfica...')">↓ PNG</button></div>
+          <div class="chart-wrap"><canvas id="chartWeekly"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Por sector</div><div class="chart-sub">Distribución actual</div></div></div>
+          <div class="chart-wrap-pie"><canvas id="chartSector"></canvas></div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2 -->
+      <div class="charts-grid2">
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Por eje temático</div><div class="chart-sub">Participación relativa</div></div></div>
+          <div class="chart-wrap-sm"><canvas id="chartTemas"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div><div class="chart-title">Tipo de solicitud</div><div class="chart-sub">Nueva · Modificación · Derogación</div></div></div>
+          <div class="chart-wrap-sm"><canvas id="chartTipo"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ESTADÍSTICAS ── -->
+    <div class="view" id="av-stats">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Estadísticas</span></div><div class="pg-title">Estadísticas detalladas</div><div class="pg-sub">Análisis profundo de la participación ciudadana</div></div><button class="btn btn-primary admin-primary" onclick="toast('Exportando estadísticas...')">📥 Exportar</button></div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-card green"><div class="stat-icon">🎓</div><div class="stat-val">412</div><div class="stat-lbl">Alumnado</div><div class="stat-delta up">48.6% del total</div></div>
+        <div class="stat-card blue"><div class="stat-icon">📚</div><div class="stat-val">289</div><div class="stat-lbl">Personal Académico</div><div class="stat-delta up">34.1% del total</div></div>
+        <div class="stat-card gold"><div class="stat-icon">💼</div><div class="stat-val">146</div><div class="stat-lbl">Personal Administrativo</div><div class="stat-delta up">17.2% del total</div></div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:16px">
+        <div class="chart-header"><div><div class="chart-title">Participación acumulada por día</div><div class="chart-sub">Últimos 30 días</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost" style="height:28px;font-size:11px">7d</button><button class="btn btn-primary admin-primary" style="height:28px;font-size:11px">30d</button><button class="btn btn-ghost" style="height:28px;font-size:11px">90d</button></div></div>
+        <div style="position:relative;height:280px"><canvas id="chartDaily"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">Participación por eje temático</div><div class="chart-sub">Porcentaje relativo</div></div></div>
+        <div style="padding:4px 8px 16px">
+          <div class="prog-row"><span class="prog-lbl">🏛️ Autonomía y Gobernanza</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:72%;background:#1e3a8a"></div></div><span class="prog-val">72%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🤝 Derechos e Inclusión</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:58%;background:#2d6a4f"></div></div><span class="prog-val">58%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🎓 Régimen Académico</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:85%;background:#059669"></div></div><span class="prog-val">85%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🔬 Investigación y Ciencia</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:41%;background:#7c3aed"></div></div><span class="prog-val">41%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🌐 Vinculación Social</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:33%;background:#0891b2"></div></div><span class="prog-val">33%</span></div>
+          <div class="prog-row"><span class="prog-lbl">📊 Transparencia</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:62%;background:#b45309"></div></div><span class="prog-val">62%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🌿 Sustentabilidad</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:28%;background:#16a34a"></div></div><span class="prog-val">28%</span></div>
+          <div class="prog-row"><span class="prog-lbl">🛡️ Seguridad y Bienestar</span><div class="prog-bar-wrap"><div class="prog-bar" style="width:45%;background:#dc2626"></div></div><span class="prog-val">45%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── APORTACIONES ── -->
+    <div class="view" id="av-aport">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Gestión</span></div><div class="pg-title">Todas las aportaciones</div><div class="pg-sub">847 aportaciones registradas</div></div><div style="display:flex;gap:8px"><button class="btn btn-ghost" onclick="toast('Exportando CSV...')">📥 CSV</button><button class="btn btn-ghost" onclick="toast('Exportando Excel...')">📊 Excel</button></div></div>
+      <div class="card">
+        <div class="search-row" style="justify-content:space-between">
+          <div style="display:flex;gap:7px;align-items:center">
+            <div class="sb-inner"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar por nombre, eje, tipo..."></div>
+            <select class="fs" style="width:140px;height:32px;font-size:12px;padding:0 28px 0 10px">
+              <option>Todos los sectores</option><option>Alumnado</option><option>Académico</option><option>Administrativo</option>
+            </select>
+            <select class="fs" style="width:160px;height:32px;font-size:12px;padding:0 28px 0 10px">
+              <option>Todos los ejes</option><option>Autonomía</option><option>Derechos</option><option>Académico</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" style="height:30px;font-size:12px">🔄 Actualizar</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Usuario</th><th>Sector</th><th>Tipo</th><th>Eje / Artículo</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="aportTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USUARIOS ── -->
+    <div class="view" id="av-users">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Gestión</span></div><div class="pg-title">Usuarios registrados</div><div class="pg-sub">1,284 cuentas activas</div></div><button class="btn btn-ghost" onclick="toast('Exportando lista de usuarios...')">📥 Exportar</button></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+        <div class="stat-card green"><div class="stat-icon">✅</div><div class="stat-val">1,247</div><div class="stat-lbl">Activos</div></div>
+        <div class="stat-card red"><div class="stat-icon">⛔</div><div class="stat-val">37</div><div class="stat-lbl">Inactivos</div></div>
+        <div class="stat-card blue"><div class="stat-icon">🔵</div><div class="stat-val">12</div><div class="stat-lbl">Administradores</div></div>
+      </div>
+      <div class="card">
+        <div class="search-row"><div class="sb-inner"><span style="font-size:12px;color:var(--tx3)">🔍</span><input type="text" placeholder="Buscar usuario..."></div><button class="btn btn-ghost" style="height:30px;font-size:12px">Buscar</button></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nombre</th><th>Sector</th><th>Correo</th><th>Aportaciones</th><th>Último acceso</th><th>Estado</th></tr></thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EJES TEMÁTICOS ── -->
+    <div class="view" id="av-temas">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Gestión</span></div><div class="pg-title">Ejes temáticos</div><div class="pg-sub">Gestión y monitoreo de ejes de participación</div></div></div>
+      <div class="stats-grid">
+        <div class="stat-card green"><div class="stat-icon">🏛️</div><div class="stat-val">142</div><div class="stat-lbl">Autonomía y Gobernanza</div><div class="stat-delta up">↑ más activo</div></div>
+        <div class="stat-card blue"><div class="stat-icon">🤝</div><div class="stat-val">89</div><div class="stat-lbl">Derechos e Inclusión</div><div class="stat-delta up">↑ 15%</div></div>
+        <div class="stat-card gold"><div class="stat-icon">🎓</div><div class="stat-val">201</div><div class="stat-lbl">Régimen Académico</div><div class="stat-delta up">↑ líder</div></div>
+        <div class="stat-card red"><div class="stat-icon">🌿</div><div class="stat-val">52</div><div class="stat-lbl">Sustentabilidad</div><div class="stat-delta down">↓ menos activo</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div><div class="chart-title">Aportaciones por eje</div><div class="chart-sub">Comparativa de todos los ejes temáticos</div></div></div>
+        <div style="position:relative;height:300px"><canvas id="chartTemasAdmin"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── REPORTES ── -->
+    <div class="view" id="av-reports">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Reportes</span></div><div class="pg-title">Generar reportes</div><div class="pg-sub">Descargue reportes en diferentes formatos</div></div></div>
+      <div class="report-row">
+        <div class="report-btn-card" onclick="toast('Generando reporte PDF de aportaciones...')"><div class="report-btn-icon">📄</div><div class="report-btn-title">Reporte completo</div><div class="report-btn-sub">Todas las aportaciones con detalle completo por sector, eje y tipo.</div><div class="report-btn-action">📥 Descargar PDF →</div></div>
+        <div class="report-btn-card" onclick="toast('Generando Excel de estadísticas...')"><div class="report-btn-icon">📊</div><div class="report-btn-title">Estadísticas Excel</div><div class="report-btn-sub">Tablas dinámicas con estadísticas por sector, eje y período de tiempo.</div><div class="report-btn-action">📥 Descargar Excel →</div></div>
+        <div class="report-btn-card" onclick="toast('Generando reporte por eje temático...')"><div class="report-btn-icon">🗂️</div><div class="report-btn-title">Por eje temático</div><div class="report-btn-sub">Desglose de aportaciones agrupadas por cada eje temático.</div><div class="report-btn-action">📥 Descargar PDF →</div></div>
+        <div class="report-btn-card" onclick="toast('Generando reporte por sector...')"><div class="report-btn-icon">👥</div><div class="report-btn-title">Por sector</div><div class="report-btn-sub">Análisis comparativo de participación por sector universitario.</div><div class="report-btn-action">📥 Descargar PDF →</div></div>
+        <div class="report-btn-card" onclick="toast('Generando informe ejecutivo...')"><div class="report-btn-icon">📋</div><div class="report-btn-title">Informe ejecutivo</div><div class="report-btn-sub">Resumen ejecutivo con hallazgos principales y recomendaciones.</div><div class="report-btn-action">📥 Descargar PDF →</div></div>
+        <div class="report-btn-card" onclick="toast('Exportando datos crudos CSV...')"><div class="report-btn-icon">💾</div><div class="report-btn-title">Datos crudos CSV</div><div class="report-btn-sub">Exportación completa de base de datos en formato CSV para análisis.</div><div class="report-btn-action">📥 Descargar CSV →</div></div>
+      </div>
+    </div>
+
+    <!-- ── EXPORTAR ── -->
+    <div class="view" id="av-export">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Reportes</span></div><div class="pg-title">Exportar datos</div><div class="pg-sub">Configure y descargue exportaciones personalizadas</div></div></div>
+      <div class="card">
+        <div class="card-top"><div class="card-tag"><div class="card-dot admin"></div><span class="card-lbl">Configurar exportación</span></div></div>
+        <div class="two-pane">
+          <div class="pane-l">
+            <div class="fg"><label class="fl">Formato</label><select class="fs"><option>PDF</option><option>Excel (.xlsx)</option><option>CSV</option><option>JSON</option></select></div>
+            <div class="fg"><label class="fl">Rango de fechas</label><select class="fs"><option>Últimos 7 días</option><option>Últimos 30 días</option><option>Últimos 90 días</option><option>Todo el período</option></select></div>
+            <div class="fg"><label class="fl">Sector</label><select class="fs"><option>Todos</option><option>Alumnado</option><option>Académico</option><option>Administrativo</option></select></div>
+            <div class="fg"><label class="fl">Tipo de aportación</label><select class="fs"><option>Todas</option><option>Nueva aportación</option><option>Modificación</option><option>Derogación</option></select></div>
+            <button class="btn btn-primary admin-primary" style="width:100%;justify-content:center;height:40px" onclick="toast('Generando exportación personalizada...')">📥 Generar y descargar</button>
+          </div>
+          <div class="pane-r">
+            <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);margin-bottom:14px">Vista previa de campos</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> ID de aportación</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Nombre del usuario</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Sector</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Tipo de solicitud</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Eje temático / Artículo</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Propuesta (texto)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox"> Documento adjunto</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Fecha de registro</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox"> Dirección IP</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONFIGURACIÓN ── -->
+    <div class="view" id="av-config">
+      <div class="pg-hd"><div><div class="pg-crumb"><span style="color:#1e3a8a">Sistema</span></div><div class="pg-title">Configuración</div><div class="pg-sub">Parámetros del sistema de consulta pública</div></div><button class="btn btn-primary admin-primary" onclick="toast('Configuración guardada ✓')">💾 Guardar cambios</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card">
+          <div class="card-top"><div class="card-tag"><div class="card-dot admin"></div><span class="card-lbl">Período de consulta</span></div></div>
+          <div style="padding:22px">
+            <div class="fg"><label class="fl">Fecha de inicio</label><input type="text" class="fi" value="01/03/2025"></div>
+            <div class="fg"><label class="fl">Fecha de cierre</label><input type="text" class="fi" value="31/08/2025"></div>
+            <div class="fg"><label class="fl">Estado del sistema</label><select class="fs"><option>Activo — Recibiendo aportaciones</option><option>Pausado</option><option>Cerrado</option></select></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-top"><div class="card-tag"><div class="card-dot admin"></div><span class="card-lbl">Notificaciones</span></div></div>
+          <div style="padding:22px">
+            <div class="fg"><label class="fl">Correo de notificaciones</label><input type="text" class="fi" value="reforma@uaemex.mx"></div>
+            <div class="fg"><label class="fl">Frecuencia de reportes</label><select class="fs"><option>Diario</option><option selected>Semanal</option><option>Mensual</option></select></div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Notificar nueva aportación</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox" checked> Reporte semanal automático</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer"><input type="checkbox"> Alertas de sistema</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<div class="toast" id="toastEl"><div class="toast-dot" id="toastDot"></div><span id="toastMsg">Listo</span></div>
+
+<script>
+/* ── DATA ── */
+const ARTS={1:'La Universidad Autónoma del Estado de México es un organismo público descentralizado del Estado de México, establecida por esta Ley con personalidad jurídica y patrimonio propios, dotada de plena autonomía en su régimen interior.',2:'La Universidad tiene por objeto generar, estudiar, preservar, transmitir y extender el conocimiento universal, estar al servicio de la sociedad para contribuir al logro de sus fines.',3:'La Universidad goza de autonomía y tiene la facultad y responsabilidad de gobernarse a sí misma, realizar sus fines de educar, investigar y difundir la cultura.',4:'Son fines de la Universidad: impartir educación media superior y superior; llevar a cabo investigación científica y humanística; y extender los beneficios de la cultura.',5:'El gobierno de la Universidad estará a cargo del Rector, los Consejos Universitarios, el Consejo de Gobierno y las Autoridades Unipersonales y Colegiadas.'};
+
+const APORTS=[{id:'A-001',user:'García López, María',sector:'Alumnado',tipo:'Modificación',eje:'Régimen Académico',fecha:'12/03/2025',status:'Revisado'},{id:'A-002',user:'Hernández Torres, Juan',sector:'Académico',tipo:'Nueva aportación',eje:'Autonomía',fecha:'13/03/2025',status:'Pendiente'},{id:'A-003',user:'Rodríguez Sánchez, Ana',sector:'Administrativo',tipo:'Derogación',eje:'Transparencia',fecha:'14/03/2025',status:'Aprobado'},{id:'A-004',user:'Martínez Pérez, Carlos',sector:'Alumnado',tipo:'Modificación',eje:'Derechos',fecha:'15/03/2025',status:'Pendiente'},{id:'A-005',user:'López Ramírez, Sandra',sector:'Académico',tipo:'Nueva aportación',eje:'Investigación',fecha:'16/03/2025',status:'Revisado'},{id:'A-006',user:'González Mora, Pedro',sector:'Alumnado',tipo:'Modificación',eje:'Seguridad',fecha:'17/03/2025',status:'Aprobado'}];
+
+const USERS=[{name:'García López, María',sector:'Alumnado',email:'garcia@uaemex.mx',aport:3,last:'Hoy',status:'Activo'},{name:'Hernández Torres, Juan',sector:'Académico',email:'hernandez@uaemex.mx',aport:7,last:'Ayer',status:'Activo'},{name:'Rodríguez Sánchez, Ana',sector:'Administrativo',email:'rodriguez@uaemex.mx',aport:1,last:'Hace 3 días',status:'Activo'},{name:'Martínez Pérez, Carlos',sector:'Alumnado',email:'martinez@uaemex.mx',aport:2,last:'Hoy',status:'Activo'},{name:'López Ramírez, Sandra',sector:'Académico',email:'lopez@uaemex.mx',aport:9,last:'Hace 2 días',status:'Inactivo'}];
+
+/* ── SCREEN NAV ── */
+const allScreens=['sw','sl','sa','sadmin','appuser','appadmin'];
+function goScreen(from,to){
+  const f=document.getElementById(from);
+  f.style.transition='opacity .3s ease';f.style.opacity='0';
+  setTimeout(()=>{
+    allScreens.forEach(s=>{const el=document.getElementById(s);if(el){el.style.display='none';el.style.opacity='';el.style.transition=''}});
+    const t=document.getElementById(to);
+    t.style.display=(to==='appuser'||to==='appadmin')?'block':'flex';
+    if(to==='appuser'||to==='appadmin'){t.style.display='block'}
+    t.style.opacity='0';
+    setTimeout(()=>{t.style.transition='opacity .3s ease';t.style.opacity='1';setTimeout(()=>{t.style.opacity='';t.style.transition=''},350)},10);
+  },280);
+}
+
+/* ── USER LOGIN ── */
+function selSect(el){document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function reloadCap(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];document.getElementById('capVal').textContent=s}
+function doLoginUser(){goScreen('sl','appuser');goU('nueva')}
+function doLoginMS(){toast('Redirigiendo a Microsoft... 🔐',false);setTimeout(()=>goScreen('sl','appuser'),1200);setTimeout(()=>goU('nueva'),1300)}
+function doLoginAdmin(){toast('Acceso admin verificado 🛡️',true);setTimeout(()=>{goScreen('sadmin','appadmin');goA('dash');initCharts()},900)}
+function doLogout(){allScreens.forEach(s=>{const el=document.getElementById(s);if(el)el.style.display='none'});document.getElementById('sw').style.display='flex'}
+
+/* ── USER VIEWS ── */
+const UV=['nueva','art','tema','mis-art','mis-tema','priv'];
+const USB={nueva:'usbi-nueva',art:'usbi-art',tema:'usbi-tema','mis-art':'usbi-mis-art','mis-tema':'usbi-mis-tema',priv:'usbi-priv'};
+function goU(n){closeAllDD();UV.forEach(v=>{document.getElementById('uv-'+v)?.classList.toggle('on',v===n);document.getElementById(USB[v])?.classList.toggle('on',v===n)})}
+
+/* ── ADMIN VIEWS ── */
+const AV=['dash','stats','aport','users','temas','reports','export','config'];
+const ASB={dash:'asbi-dash',stats:'asbi-stats',aport:'asbi-aport',users:'asbi-users',temas:'asbi-temas',reports:'asbi-reports',export:'asbi-export',config:'asbi-config'};
+function goA(n){
+  closeAllDD();
+  AV.forEach(v=>{document.getElementById('av-'+v)?.classList.toggle('on',v===n);document.getElementById(ASB[v])?.classList.toggle('on',v===n)});
+  if(n==='aort')fillAportTable();
+  if(n==='users')fillUsersTable();
+}
+
+/* ── FORM LOGIC ── */
+function onArtTipo(val){
+  const sh=(id,y)=>document.getElementById(id)?.classList.toggle('hidden',!y);
+  sh('art-num-row',val==='mod'||val==='der');
+  sh('art-prev-block',val==='mod'||val==='der');
+  sh('art-field-block',!!val);
+  document.getElementById('art-empty').style.display=val?'none':'block';
+  const lbl=document.getElementById('art-field-lbl'),ta=document.getElementById('art-fta');
+  if(val==='der'){lbl.innerHTML='Motivos <span class="req">*</span>';ta.placeholder='Motivos para derogar...'}
+  else if(val==='mod'){lbl.innerHTML='Texto propuesto <span class="req">*</span>';ta.placeholder='Redacte el texto sustituto...'}
+  else{lbl.innerHTML='Propuesta <span class="req">*</span>';ta.placeholder='Redacte su propuesta...'}
+}
+function setArtPrev(val){document.getElementById('art-prev-txt').textContent=ARTS[val]||'';document.getElementById('art-chip').textContent='Art. '+val+'º'}
+function onTemaTipo(val){document.getElementById('tema-lbl').innerHTML=(val==='der'?'Motivos':'Propuesta')+' <span class="req">*</span>'}
+function selTC(el){document.querySelectorAll('.tc').forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+
+/* ── DROPDOWN ── */
+function toggleDD(id,e){e.stopPropagation();const el=document.getElementById(id);const wasOpen=el.classList.contains('open');closeAllDD();if(!wasOpen)el.classList.add('open')}
+function closeAllDD(){document.querySelectorAll('.udd').forEach(d=>d.classList.remove('open'))}
+document.addEventListener('click',closeAllDD);
+
+/* ── THEME ── */
+let dark=false,toastTmr;
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  const icon=dark?'☀️':'🌙';
+  ['ti-w','ti-sl','ti-sa','ti-u','ti-a'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=icon});
+  if(window._charts)window._charts.forEach(c=>{try{c.destroy()}catch(e){}});
+  window._charts=[];
+  if(document.getElementById('av-dash')?.classList.contains('on'))setTimeout(initCharts,50);
+}
+
+/* ── TOAST ── */
+function toast(msg,isAdmin=false){
+  const el=document.getElementById('toastEl');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastDot').className='toast-dot'+(isAdmin?' admin':'');
+  el.classList.add('show');clearTimeout(toastTmr);
+  toastTmr=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+/* ── TABLES ── */
+function fillAportTable(){
+  const tb=document.getElementById('aportTable');if(!tb)return;
+  const statusClass={Revisado:'gold',Pendiente:'blue',Aprobado:'verde'};
+  tb.innerHTML=APORTS.map(a=>`<tr><td style="color:var(--tx3);font-family:monospace;font-size:11px">${a.id}</td><td style="font-weight:500">${a.user}</td><td><span class="tbl-badge ${a.sector==='Alumnado'?'verde':a.sector==='Académico'?'blue':'gold'}">${a.sector}</span></td><td>${a.tipo}</td><td>${a.eje}</td><td style="color:var(--tx3)">${a.fecha}</td><td><span class="tbl-badge ${statusClass[a.status]||'blue'}">${a.status}</span></td><td><button class="btn btn-ghost" style="height:26px;font-size:11px;padding:0 10px" onclick="toast('Abriendo aportación ${a.id}...')">Ver</button></td></tr>`).join('');
+}
+function fillUsersTable(){
+  const tb=document.getElementById('usersTable');if(!tb)return;
+  tb.innerHTML=USERS.map(u=>`<tr><td style="font-weight:500">${u.name}</td><td><span class="tbl-badge ${u.sector==='Alumnado'?'verde':u.sector==='Académico'?'blue':'gold'}">${u.sector}</span></td><td style="color:var(--tx3);font-size:12px">${u.email}</td><td style="text-align:center;font-weight:600">${u.aport}</td><td style="color:var(--tx3)">${u.last}</td><td><span class="tbl-badge ${u.status==='Activo'?'verde':'red'}">${u.status}</span></td></tr>`).join('');
+}
+
+/* ── CHARTS ── */
+function getChartColors(){
+  return{grid:dark?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)',txt:dark?'#a0988e':'#8a8480',accent:dark?'#4caf7a':'#1a5c38',accentAlpha:dark?'rgba(76,175,122,.15)':'rgba(26,92,56,.1)'};
+}
+
+let chartsInit=false;
+function initCharts(){
+  if(!window.Chart)return;
+  window._charts=window._charts||[];
+  const C=getChartColors();
+  const opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:dark?'#1a1916':'#fff',titleColor:dark?'#f0ede8':'#141210',bodyColor:dark?'#a0988e':'#4a4640',borderColor:dark?'rgba(255,255,255,.1)':'rgba(0,0,0,.1)',borderWidth:1,cornerRadius:8,padding:10}},scales:{x:{grid:{color:C.grid},ticks:{color:C.txt,font:{size:11}}},y:{grid:{color:C.grid},ticks:{color:C.txt,font:{size:11}}}}};
+
+  function mk(id,type,data,extraOpts={}){
+    const el=document.getElementById(id);if(!el)return;
+    try{Chart.getChart(id)?.destroy()}catch(e){}
+    const c=new Chart(el,{type,data,options:{...opts,...extraOpts}});
+    window._charts.push(c);return c;
+  }
+
+  /* Weekly */
+  mk('chartWeekly','bar',{labels:['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'],datasets:[{label:'Aportaciones',data:[42,67,88,54,102,76,134,89],backgroundColor:dark?'rgba(76,175,122,.7)':'rgba(26,92,56,.75)',borderRadius:5,borderSkipped:false}]});
+
+  /* Sector donut */
+  mk('chartSector','doughnut',{labels:['Alumnado','Académico','Administrativo'],datasets:[{data:[412,289,146],backgroundColor:['#1a5c38','#1e3a8a','#b07d1a'],borderWidth:0,hoverOffset:6}]},{plugins:{legend:{display:true,position:'bottom',labels:{color:C.txt,font:{size:11},padding:14,boxWidth:10}}},scales:{}});
+
+  /* Temas */
+  mk('chartTemas','bar',{labels:['Autonomía','Derechos','Académico','Invest.','Vinc.','Transp.','Sustent.','Seguridad'],datasets:[{data:[142,89,201,68,54,108,52,78],backgroundColor:['#1e3a8a','#059669','#1a5c38','#7c3aed','#0891b2','#b45309','#16a34a','#dc2626'],borderRadius:4,borderSkipped:false}]},{scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}});
+
+  /* Tipo */
+  mk('chartTipo','doughnut',{labels:['Nueva','Modificación','Derogación'],datasets:[{data:[389,342,116],backgroundColor:['#1a5c38','#1e3a8a','#dc2626'],borderWidth:0,hoverOffset:6}]},{plugins:{legend:{display:true,position:'bottom',labels:{color:C.txt,font:{size:11},padding:14,boxWidth:10}}},scales:{}});
+
+  /* Daily area */
+  mk('chartDaily','line',{labels:Array.from({length:30},(_,i)=>i+1+''),datasets:[{label:'Aportaciones',data:[12,18,9,24,31,28,15,22,34,28,19,41,38,25,33,47,52,44,38,56,49,61,58,43,67,72,58,64,78,89],borderColor:dark?'#4caf7a':'#1a5c38',backgroundColor:dark?'rgba(76,175,122,.12)':'rgba(26,92,56,.08)',fill:true,tension:.4,pointRadius:2,pointHoverRadius:5}]});
+
+  /* Temas admin */
+  mk('chartTemasAdmin','bar',{labels:['Autonomía y Gobernanza','Derechos e Inclusión','Régimen Académico','Investigación','Vinculación Social','Transparencia','Sustentabilidad','Seguridad'],datasets:[{label:'Aportaciones',data:[142,89,201,68,54,108,52,78],backgroundColor:dark?'rgba(76,175,122,.7)':'rgba(26,92,56,.75)',borderRadius:5,borderSkipped:false}]},{indexAxis:'y',scales:{x:{grid:{color:C.grid},ticks:{color:C.txt,font:{size:11}}},y:{grid:{display:false},ticks:{color:C.txt,font:{size:11}}}}});
+
+  /* Fill tables */
+  fillAportTable();fillUsersTable();
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('sw').style.display='flex';
+});
+</script>
+</body>
+</html>

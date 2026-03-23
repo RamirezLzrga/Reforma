@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reforma Ley · UAEMéx</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1b4332;
+  --verde2: #2d6a4f;
+  --verde3: #40916c;
+  --verde4: #74c69d;
+  --verde5: #d8f3dc;
+  --oro: #b5840a;
+  --oro2: #f4c842;
+  --oro3: #fef9e7;
+  --bg: #f7f8f6;
+  --card: #ffffff;
+  --borde: #e4e8e5;
+  --texto: #1c2b22;
+  --texto2: #4a5e52;
+  --texto3: #8a9e90;
+  --rojo: #be3a2e;
+  --rojo-bg: #fdf2f1;
+  --radio: 14px;
+  --radio-sm: 8px;
+  --shadow: 0 1px 4px rgba(27,67,50,.07), 0 4px 16px rgba(27,67,50,.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── LOGIN ─────────────────────────────────────────────────────── */
+#screen-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.login-left {
+  background: var(--verde);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 48px;
+  position: relative; overflow: hidden;
+}
+
+.login-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 500px 400px at 120% 10%, rgba(180,212,147,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 300px at -20% 90%, rgba(116,198,157,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.login-left::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 40px solid rgba(255,255,255,.04);
+}
+
+.login-escudo {
+  width: 90px; height: 90px;
+  background: rgba(255,255,255,.1);
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+
+.login-brand {
+  color: white;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.login-brand-sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--verde4);
+  margin-bottom: 12px;
+}
+
+.login-brand h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.login-brand p {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  max-width: 280px;
+}
+
+.login-deco-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.login-right {
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 56px;
+  background: var(--card);
+}
+
+.login-form-wrap {
+  width: 100%; max-width: 380px;
+}
+
+.login-form-wrap h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--verde);
+  margin-bottom: 6px;
+}
+
+.login-form-wrap .login-sub {
+  font-size: 13px;
+  color: var(--texto3);
+  margin-bottom: 32px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--texto2);
+  margin-bottom: 8px;
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.sector-chip {
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--bg);
+  transition: all .18s;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto2);
+}
+
+.sector-chip:hover { border-color: var(--verde3); color: var(--verde); background: var(--verde5); }
+
+.sector-chip.sel {
+  border-color: var(--verde);
+  background: var(--verde5);
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.sector-chip .chip-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+.captcha-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+
+.captcha-box {
+  background: var(--verde5);
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 10px 18px;
+  font-family: 'Courier New', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--verde);
+  letter-spacing: 6px;
+  user-select: none;
+  position: relative;
+}
+
+.captcha-box::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -55deg, transparent, transparent 3px,
+    rgba(27,67,50,.06) 3px, rgba(27,67,50,.06) 4px
+  );
+  border-radius: inherit;
+}
+
+.btn-refresh-cap {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  background: white;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--verde3);
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.btn-refresh-cap:hover { border-color: var(--verde3); background: var(--verde5); }
+
+.input-txt {
+  flex: 1;
+  height: 38px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 0 12px;
+  font-family: inherit; font-size: 14px;
+  color: var(--texto);
+  background: white;
+  outline: none;
+  transition: border-color .18s;
+}
+.input-txt:focus { border-color: var(--verde3); }
+.input-txt::placeholder { color: var(--texto3); }
+
+.btn-login {
+  width: 100%;
+  height: 44px;
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: var(--radio-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-login:hover { background: var(--verde2); }
+.btn-login:active { transform: scale(.99); }
+
+.login-note { margin-top: 16px; font-size: 11px; color: var(--texto3); text-align: center; }
+
+/* ─── APP ────────────────────────────────────────────────────────── */
+#screen-app {
+  display: none;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 58px 1fr;
+  min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar {
+  grid-column: 1 / -1;
+  background: var(--verde);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px 0 0;
+  height: 58px;
+  position: sticky; top: 0; z-index: 100;
+}
+
+.topbar-logo-area {
+  width: 260px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  height: 100%;
+}
+
+.topbar-icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.topbar-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  color: white;
+  line-height: 1.2;
+}
+.topbar-name span { display: block; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--verde4); }
+
+.topbar-right {
+  display: flex; align-items: center; gap: 12px;
+  padding-left: 20px;
+}
+
+.topbar-pill {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
+  padding: 5px 14px 5px 8px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  transition: background .18s;
+  position: relative;
+}
+.topbar-pill:hover { background: rgba(255,255,255,.18); }
+
+.pill-avatar {
+  width: 26px; height: 26px;
+  background: var(--verde3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.pill-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.9);
+  max-width: 140px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* USER DROPDOWN */
+.user-menu {
+  display: none;
+  position: absolute;
+  right: 0; top: calc(100% + 10px);
+  background: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--shadow);
+  min-width: 240px;
+  overflow: hidden;
+  z-index: 200;
+}
+.user-menu.open { display: block; }
+
+.umenu-head {
+  padding: 14px 16px;
+  background: var(--verde5);
+  border-bottom: 1px solid var(--borde);
+}
+
+.umenu-fullname {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--verde);
+}
+
+.umenu-role {
+  font-size: 11px;
+  color: var(--verde3);
+  font-weight: 500;
+  letter-spacing: .5px;
+  margin-top: 2px;
+}
+
+.umenu-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--texto2);
+  cursor: pointer;
+  transition: background .15s;
+  border-bottom: 1px solid var(--borde);
+}
+.umenu-item:last-child { border-bottom: none; }
+.umenu-item:hover { background: var(--bg); color: var(--verde); }
+.umenu-item.danger { color: var(--rojo); }
+.umenu-item.danger:hover { background: var(--rojo-bg); }
+.umenu-icon { font-size: 14px; width: 18px; text-align: center; }
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--borde);
+  padding: 20px 12px;
+  overflow-y: auto;
+  position: sticky; top: 58px;
+  height: calc(100vh - 58px);
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--texto3);
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto2);
+  transition: all .18s;
+  position: relative;
+}
+.sidebar-item:hover { background: var(--bg); color: var(--verde); }
+.sidebar-item.active {
+  background: var(--verde5);
+  color: var(--verde);
+  font-weight: 600;
+}
+.sidebar-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--verde);
+  border-radius: 0 3px 3px 0;
+}
+.sidebar-icon { font-size: 15px; width: 20px; text-align: center; }
+.sidebar-badge {
+  margin-left: auto;
+  background: var(--oro3);
+  color: var(--oro);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(181,132,10,.2);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--borde);
+  margin: 8px 10px 20px;
+}
+
+/* MAIN */
+.main {
+  background: var(--bg);
+  overflow-y: auto;
+  padding: 28px 32px;
+}
+
+/* VIEWS */
+.view { display: none; }
+.view.active { display: block; }
+
+/* PAGE HEADER */
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--verde); }
+.page-sub { font-size: 13px; color: var(--texto3); margin-top: 3px; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--borde);
+  display: flex; align-items: center; justify-content: space-between;
+  background: white;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--verde);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.card-title-icon {
+  width: 28px; height: 28px;
+  background: var(--verde5);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+
+/* STEP INDICATOR */
+.step-bar {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 24px;
+}
+
+.step {
+  display: flex; align-items: center;
+  font-size: 12px; font-weight: 500;
+  color: var(--texto3);
+}
+
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--borde);
+  color: var(--texto3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  margin-right: 8px;
+}
+
+.step.active .step-num { background: var(--verde); color: white; }
+.step.active { color: var(--verde); font-weight: 600; }
+.step.done .step-num { background: var(--verde5); color: var(--verde3); }
+
+.step-line {
+  flex: 1; height: 1px;
+  background: var(--borde);
+  margin: 0 16px;
+}
+
+/* TWO PANE FORM */
+.two-pane {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.form-pane {
+  padding: 24px;
+  border-right: 1px solid var(--borde);
+}
+
+.content-pane {
+  padding: 24px;
+  background: var(--bg);
+}
+
+/* FORM FIELDS */
+.field-group { margin-bottom: 20px; }
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--texto2);
+  margin-bottom: 7px;
+}
+
+.req { color: var(--oro); }
+
+.field-select, .field-textarea, .field-input {
+  width: 100%;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 9px 12px;
+  font-family: inherit; font-size: 13px;
+  color: var(--texto);
+  background: white;
+  outline: none;
+  transition: border-color .18s;
+  appearance: none;
+}
+
+.field-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%234a5e52' d='M5 7L.5 2h9z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.field-select:focus, .field-textarea:focus, .field-input:focus {
+  border-color: var(--verde3);
+  box-shadow: 0 0 0 3px rgba(64,145,108,.1);
+}
+
+.field-textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* ARTICLE PREVIEW */
+.article-preview {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--texto2);
+  border-left: 3px solid var(--verde4);
+}
+
+.article-num-tag {
+  display: inline-block;
+  background: var(--verde5);
+  color: var(--verde);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+/* UPLOAD */
+.upload-wrap {
+  padding: 20px 24px;
+  border-top: 1px solid var(--borde);
+}
+
+.upload-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--texto2);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.drop-area {
+  border: 1.5px dashed var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all .2s;
+}
+.drop-area:hover { border-color: var(--verde3); background: var(--verde5); }
+
+.drop-area-icon { font-size: 28px; margin-bottom: 8px; color: var(--verde3); }
+.drop-area p { font-size: 13px; color: var(--texto3); }
+.drop-area p strong { color: var(--verde3); cursor: pointer; font-weight: 600; }
+
+/* ACTION BAR */
+.action-bar {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--borde);
+  background: var(--bg);
+}
+
+.btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radio-sm);
+  border: 1.5px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all .18s;
+  white-space: nowrap;
+}
+
+.btn-primary { background: var(--verde); color: white; }
+.btn-primary:hover { background: var(--verde2); }
+.btn-secondary { background: white; color: var(--texto2); border-color: var(--borde); }
+.btn-secondary:hover { background: var(--bg); color: var(--verde); border-color: var(--verde3); }
+.btn-danger { background: var(--rojo-bg); color: var(--rojo); border-color: rgba(190,58,46,.2); }
+.btn-danger:hover { background: #f9e8e7; }
+
+/* REQUIRED LINE */
+.required-line {
+  padding: 10px 24px 14px;
+  font-size: 11px;
+  color: var(--rojo);
+  font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ─── REPORT ──────────────────────────────────── */
+.report-header-band {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.report-title-area {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.report-icon-wrap {
+  width: 38px; height: 38px;
+  background: var(--verde5);
+  border-radius: var(--radio-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.report-label { font-weight: 600; font-size: 15px; color: var(--verde); }
+.report-label-sub { font-size: 12px; color: var(--texto3); margin-top: 1px; }
+
+.count-badge {
+  background: var(--verde5);
+  color: var(--verde);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(27,67,50,.15);
+}
+
+.search-strip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--borde);
+  background: var(--bg);
+}
+
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: white;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 0 12px;
+  height: 36px;
+  flex: 1; max-width: 320px;
+  transition: border-color .18s;
+}
+.search-box:focus-within { border-color: var(--verde3); }
+.search-box input { border: none; background: none; font-family: inherit; font-size: 13px; color: var(--texto); outline: none; flex: 1; }
+.search-box input::placeholder { color: var(--texto3); }
+.search-icon { font-size: 13px; color: var(--texto3); }
+
+.empty-well {
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--texto3);
+}
+.empty-well-icon {
+  font-size: 44px;
+  margin-bottom: 14px;
+  display: block;
+  opacity: .5;
+}
+.empty-well p { font-size: 14px; }
+.empty-well .empty-sub { font-size: 12px; margin-top: 6px; color: var(--texto3); }
+
+/* ─── TEMATICO ─────────────────────────────────── */
+.theme-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.theme-chip {
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto2);
+  cursor: pointer;
+  transition: all .18s;
+  background: white;
+  display: flex; align-items: center; gap: 8px;
+}
+.theme-chip:hover { border-color: var(--verde3); color: var(--verde); background: var(--verde5); }
+.theme-chip.sel { border-color: var(--verde); background: var(--verde5); color: var(--verde); font-weight: 600; }
+.theme-chip-icon { font-size: 16px; }
+
+/* ─── PRIVACIDAD ───────────────────────────────── */
+.pdf-chrome {
+  background: #3a3d40;
+  border-radius: var(--radio) var(--radio) 0 0;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.pdf-chrome button {
+  background: rgba(255,255,255,.1);
+  border: none; border-radius: 4px;
+  color: rgba(255,255,255,.7); padding: 4px 9px;
+  cursor: pointer; font-size: 13px;
+  transition: background .15s;
+}
+.pdf-chrome button:hover { background: rgba(255,255,255,.2); }
+.pdf-chrome-spacer { flex: 1; }
+.pdf-page-indicator {
+  font-size: 12px;
+  color: rgba(255,255,255,.6);
+  display: flex; align-items: center; gap: 6px;
+}
+.pdf-page-input {
+  width: 36px; height: 24px;
+  text-align: center;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: white; font-size: 12px; font-family: inherit;
+  outline: none;
+}
+
+.pdf-body {
+  background: #525659;
+  padding: 24px;
+  border-radius: 0 0 var(--radio) var(--radio);
+}
+
+.pdf-doc {
+  background: white;
+  border-radius: 4px;
+  padding: 48px 52px;
+  max-width: 640px;
+  margin: 0 auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,.35);
+}
+
+.pdf-crest { text-align: center; margin-bottom: 24px; }
+.pdf-crest-icon { font-size: 38px; }
+.pdf-crest-name { font-size: 12px; font-weight: 600; color: var(--verde); margin-top: 6px; }
+
+.pdf-doc-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  text-align: center;
+  color: var(--texto);
+  padding: 16px 0;
+  border-top: 2px solid var(--oro2);
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 24px;
+  letter-spacing: .5px;
+}
+
+.pdf-section { margin-bottom: 20px; }
+.pdf-section h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--verde); margin-bottom: 8px; }
+.pdf-section p, .pdf-section li { font-size: 12.5px; line-height: 1.7; color: #444; }
+.pdf-section ul { padding-left: 18px; }
+.pdf-footer { margin-top: 32px; border-top: 1px solid var(--borde); padding-top: 14px; text-align: center; font-size: 11px; color: #aaa; }
+
+/* ─── TOAST ────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--verde);
+  color: white;
+  padding: 12px 20px;
+  border-radius: var(--radio-sm);
+  box-shadow: 0 4px 20px rgba(27,67,50,.35);
+  font-size: 13px; font-weight: 500;
+  transform: translateY(80px); opacity: 0;
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  z-index: 999;
+  display: flex; align-items: center; gap: 10px;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 16px; }
+
+/* ─── TABS (breadcrumb style) ───────────────────── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--texto3);
+}
+.breadcrumb-sep { color: var(--borde); }
+.breadcrumb-cur { color: var(--verde); font-weight: 600; }
+
+/* ─── SCROLLBAR ─────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--borde); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--texto3); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ LOGIN ══════════════════ -->
+<div id="screen-login">
+  <div class="login-left">
+    <div class="login-deco-grid"></div>
+    <div class="login-escudo">🏛️</div>
+    <div class="login-brand">
+      <div class="login-brand-sub">Universidad Autónoma del Estado de México</div>
+      <h1>Reforma<br>a la Ley</h1>
+      <p>Plataforma de participación ciudadana universitaria</p>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <h2>Bienvenido</h2>
+      <p class="login-sub">Seleccione su sector e ingrese el código de verificación</p>
+
+      <label class="form-label">Sector</label>
+      <div class="sector-grid">
+        <div class="sector-chip sel" onclick="selSector(this)">
+          <span class="chip-icon">🎓</span>Alumnado
+        </div>
+        <div class="sector-chip" onclick="selSector(this)">
+          <span class="chip-icon">📚</span>Académico
+        </div>
+        <div class="sector-chip" onclick="selSector(this)">
+          <span class="chip-icon">💼</span>Administrativo
+        </div>
+      </div>
+
+      <label class="form-label">Verificación</label>
+      <div class="captcha-row">
+        <div class="captcha-box" id="captchaVal">6FP5</div>
+        <button class="btn-refresh-cap" onclick="refreshCap()" title="Regenerar código">↻</button>
+        <input type="text" class="input-txt" placeholder="Escriba el código">
+      </div>
+
+      <button class="btn-login" onclick="doLogin()">
+        <span>Ingresar</span> <span style="font-size:16px;">→</span>
+      </button>
+      <p class="login-note">Recomendado: Firefox o Chrome · Todos los derechos reservados UAEMéx</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ APP ══════════════════ -->
+<div id="screen-app">
+<div class="app-layout">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo-area">
+      <div class="topbar-icon">🏛️</div>
+      <div class="topbar-name">
+        <span>UAEMéx</span>
+        Reforma a la Ley
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-pill" onclick="toggleMenu()" style="position:relative;">
+        <div class="pill-avatar">VJ</div>
+        <span class="pill-name">Vallejo Silva, Jesús Javier</span>
+        <span style="color:rgba(255,255,255,.5);font-size:11px;margin-left:2px;">▾</span>
+        <div class="user-menu" id="userMenu">
+          <div class="umenu-head">
+            <div class="umenu-fullname">VALLEJO SILVA JESÚS JAVIER</div>
+            <div class="umenu-role">Personal Administrativo</div>
+          </div>
+          <div class="umenu-item" onclick="goView('mis-articulo')">
+            <span class="umenu-icon">⚖️</span> Mis aportaciones por artículo
+          </div>
+          <div class="umenu-item" onclick="goView('mis-tematica')">
+            <span class="umenu-icon">📋</span> Mis aportaciones por temática
+          </div>
+          <div class="umenu-item danger" onclick="doLogout()">
+            <span class="umenu-icon">🚪</span> Cerrar sesión
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Aportaciones</div>
+      <div class="sidebar-item" id="si-nueva" onclick="goView('nueva')">
+        <span class="sidebar-icon">✏️</span> Nueva aportación
+      </div>
+      <div class="sidebar-item" id="si-articulo" onclick="goView('articulo')">
+        <span class="sidebar-icon">📄</span> Por artículo
+      </div>
+      <div class="sidebar-item" id="si-tematico" onclick="goView('tematico')">
+        <span class="sidebar-icon">🗂️</span> Por eje temático
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Mis registros</div>
+      <div class="sidebar-item" id="si-mis-articulo" onclick="goView('mis-articulo')">
+        <span class="sidebar-icon">⚖️</span> Por artículo
+        <span class="sidebar-badge">0</span>
+      </div>
+      <div class="sidebar-item" id="si-mis-tematica" onclick="goView('mis-tematica')">
+        <span class="sidebar-icon">📊</span> Por temática
+        <span class="sidebar-badge">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Legal</div>
+      <div class="sidebar-item" id="si-privacidad" onclick="goView('privacidad')">
+        <span class="sidebar-icon">🔒</span> Aviso de privacidad
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── NUEVA APORTACIÓN ── -->
+    <div class="view" id="view-nueva">
+      <div class="breadcrumb">
+        <span>Aportaciones</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Nueva aportación</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Nueva aportación</div>
+          <div class="page-sub">Registre una propuesta general a la Ley de la UAEMéx</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">✏️</div>
+            Contenido de la aportación
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Aportación guardada correctamente')">
+            + Guardar
+          </button>
+        </div>
+
+        <div class="two-pane">
+          <div class="form-pane">
+            <div class="field-group">
+              <label class="field-label">Tipo de solicitud <span class="req">*</span></label>
+              <select class="field-select">
+                <option>Nueva aportación</option>
+              </select>
+            </div>
+            <div style="background:var(--verde5);border-radius:var(--radio-sm);padding:12px 14px;font-size:12px;color:var(--verde2);line-height:1.5;border-left:3px solid var(--verde3);">
+              <strong style="display:block;margin-bottom:4px;">¿Cuándo usar esta opción?</strong>
+              Cuando desee agregar un nuevo contenido o disposición que no existe actualmente en la Ley.
+            </div>
+          </div>
+          <div class="content-pane">
+            <div class="field-group">
+              <label class="field-label">Propuesta <span class="req">*</span></label>
+              <textarea class="field-textarea" placeholder="Redacte su propuesta de nueva disposición legal..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-wrap">
+          <div class="upload-section-title">
+            <span>📎</span> Documento de respaldo (opcional)
+          </div>
+          <div class="drop-area" onclick="showToast('Seleccionar archivo...')">
+            <div class="drop-area-icon">☁️</div>
+            <p><strong>Haga clic para seleccionar</strong> o arrastre un archivo aquí</p>
+            <p style="margin-top:6px;font-size:11px;">PDF, DOC, DOCX · Máx. 10 MB</p>
+          </div>
+        </div>
+
+        <div class="required-line">⚠ Los campos marcados con * son obligatorios</div>
+      </div>
+    </div>
+
+    <!-- ── POR ARTÍCULO ── -->
+    <div class="view" id="view-articulo">
+      <div class="breadcrumb">
+        <span>Aportaciones</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Por artículo</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Aportación por artículo</div>
+          <div class="page-sub">Proponga modificaciones o derogaciones a artículos específicos</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📄</div>
+            Formulario de aportación
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Aportación guardada correctamente')">
+            + Guardar
+          </button>
+        </div>
+
+        <div class="two-pane">
+          <div class="form-pane">
+            <div class="field-group">
+              <label class="field-label">Solicitud <span class="req">*</span></label>
+              <select class="field-select" id="art-tipo" onchange="onArtTipo(this.value)">
+                <option value="">— Seleccionar —</option>
+                <option value="nueva">Nueva aportación</option>
+                <option value="modificacion">Modificación de artículo</option>
+                <option value="derogacion">Derogación del artículo</option>
+              </select>
+            </div>
+            <div class="field-group" id="art-num-row" style="display:none;">
+              <label class="field-label">Artículo</label>
+              <select class="field-select" onchange="updateArtPreview(this.value)">
+                <option value="1">Artículo 1º</option>
+                <option value="2">Artículo 2º</option>
+                <option value="3">Artículo 3º</option>
+                <option value="4">Artículo 4º</option>
+                <option value="5">Artículo 5º</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="content-pane">
+            <!-- Preview artículo -->
+            <div id="art-preview-box" style="display:none;margin-bottom:20px;">
+              <label class="field-label">Texto vigente</label>
+              <div class="article-preview">
+                <span class="article-num-tag">Art. 1º</span>
+                <p id="art-preview-text">La Universidad Autónoma del Estado de México es un organismo público descentralizado del Estado de México, establecida por esta Ley con personalidad jurídica y patrimonio propios, dotada de plena autonomía en su régimen interior en todo lo concerniente a sus aspectos académico, técnico, de gobierno, administrativo y económico. El Instituto Científico y Literario Autónomo del Estado de México es el antecedente de esta Universidad, que constituye una comunidad académica dedicada al logro del objeto y fines que le son asignados por la presente Ley.</p>
+              </div>
+            </div>
+
+            <!-- Propuesta -->
+            <div id="art-propuesta-box" style="display:none;">
+              <div class="field-group">
+                <label class="field-label" id="art-field-label">Propuesta <span class="req">*</span></label>
+                <textarea class="field-textarea" placeholder="Redacte aquí el texto propuesto..."></textarea>
+              </div>
+            </div>
+
+            <!-- Estado inicial -->
+            <div id="art-empty" style="text-align:center;padding:48px 24px;color:var(--texto3);">
+              <div style="font-size:40px;margin-bottom:12px;opacity:.4;">📄</div>
+              <p>Seleccione un tipo de solicitud para continuar</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-wrap">
+          <div class="upload-section-title"><span>📎</span> Documento de respaldo</div>
+          <div class="drop-area" onclick="showToast('Seleccionar archivo...')">
+            <div class="drop-area-icon">☁️</div>
+            <p><strong>Haga clic para seleccionar</strong> o arrastre un archivo aquí</p>
+            <p style="margin-top:6px;font-size:11px;">PDF, DOC, DOCX · Máx. 10 MB</p>
+          </div>
+        </div>
+        <div class="required-line">⚠ Los campos marcados con * son obligatorios</div>
+      </div>
+    </div>
+
+    <!-- ── POR EJE TEMÁTICO ── -->
+    <div class="view" id="view-tematico">
+      <div class="breadcrumb">
+        <span>Aportaciones</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Por eje temático</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Aportación por eje temático</div>
+          <div class="page-sub">Seleccione el eje y redacte su propuesta temática</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">🗂️</div>
+            Formulario temático
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Aportación guardada correctamente')">
+            + Guardar
+          </button>
+        </div>
+
+        <div style="padding:24px;border-bottom:1px solid var(--borde);">
+          <label class="field-label" style="margin-bottom:14px;">Eje temático <span class="req">*</span></label>
+          <div class="theme-chips" id="themeChips">
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🏛️</span>Autonomía y Gobernanza</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🤝</span>Derechos e Inclusión</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🎓</span>Régimen Académico</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🔬</span>Investigación y Ciencia</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🌐</span>Vinculación Social</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">📊</span>Transparencia y Recursos</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🌿</span>Sustentabilidad</div>
+            <div class="theme-chip" onclick="selTheme(this)"><span class="theme-chip-icon">🛡️</span>Seguridad y Bienestar</div>
+          </div>
+        </div>
+
+        <div class="two-pane">
+          <div class="form-pane">
+            <div class="field-group">
+              <label class="field-label">Solicitud <span class="req">*</span></label>
+              <select class="field-select" onchange="onTemaTipo(this.value)">
+                <option value="">— Seleccionar —</option>
+                <option value="nueva">Nueva aportación</option>
+                <option value="modificacion">Modificación de artículo</option>
+                <option value="derogacion">Derogación del artículo</option>
+              </select>
+            </div>
+          </div>
+          <div class="content-pane">
+            <div class="field-group">
+              <label class="field-label" id="tema-field-lbl">Propuesta <span class="req">*</span></label>
+              <textarea class="field-textarea" placeholder="Redacte su propuesta aquí..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-wrap">
+          <div class="upload-section-title"><span>📎</span> Documento de respaldo</div>
+          <div class="drop-area" onclick="showToast('Seleccionar archivo...')">
+            <div class="drop-area-icon">☁️</div>
+            <p><strong>Haga clic para seleccionar</strong> o arrastre un archivo aquí</p>
+          </div>
+        </div>
+        <div class="required-line">⚠ Los campos marcados con * son obligatorios</div>
+      </div>
+    </div>
+
+    <!-- ── MIS APORTACIONES POR ARTÍCULO ── -->
+    <div class="view" id="view-mis-articulo">
+      <div class="breadcrumb">
+        <span>Mis registros</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Por artículo</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Mis aportaciones por artículo</div>
+          <div class="page-sub">Historial de sus propuestas registradas por artículo</div>
+        </div>
+        <button class="btn btn-primary" onclick="goView('articulo')">+ Nueva</button>
+      </div>
+
+      <div class="card">
+        <div class="report-header-band">
+          <div class="report-title-area">
+            <div class="report-icon-wrap">⚖️</div>
+            <div>
+              <div class="report-label">Informe de Reformas</div>
+              <div class="report-label-sub">Registros por artículo</div>
+            </div>
+          </div>
+          <span class="count-badge">0 registros</span>
+        </div>
+        <div class="search-strip">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar en mis aportaciones...">
+          </div>
+          <button class="btn btn-secondary" style="height:36px;">🔍 Buscar</button>
+          <button class="btn btn-secondary" style="height:36px;padding:0 12px;" title="Actualizar">↻</button>
+        </div>
+        <div class="empty-well">
+          <span class="empty-well-icon">📋</span>
+          <p>No hay registros para mostrar</p>
+          <p class="empty-sub">Sus aportaciones por artículo aparecerán aquí una vez que las registre</p>
+          <button class="btn btn-primary" style="margin-top:20px;" onclick="goView('articulo')">Registrar aportación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MIS APORTACIONES POR TEMÁTICA ── -->
+    <div class="view" id="view-mis-tematica">
+      <div class="breadcrumb">
+        <span>Mis registros</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Por temática</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Mis aportaciones por temática</div>
+          <div class="page-sub">Historial de sus propuestas registradas por eje temático</div>
+        </div>
+        <button class="btn btn-primary" onclick="goView('tematico')">+ Nueva</button>
+      </div>
+
+      <div class="card">
+        <div class="report-header-band">
+          <div class="report-title-area">
+            <div class="report-icon-wrap">📊</div>
+            <div>
+              <div class="report-label">Informe por Temática</div>
+              <div class="report-label-sub">Registros por eje temático</div>
+            </div>
+          </div>
+          <span class="count-badge">0 registros</span>
+        </div>
+        <div class="search-strip">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar en mis aportaciones...">
+          </div>
+          <button class="btn btn-secondary" style="height:36px;">🔍 Buscar</button>
+          <button class="btn btn-secondary" style="height:36px;padding:0 12px;" title="Actualizar">↻</button>
+        </div>
+
+        <div style="padding:20px 24px;border-bottom:1px solid var(--borde);">
+          <div style="max-width:360px;">
+            <div class="field-group">
+              <label class="field-label">Campos de búsqueda</label>
+              <input type="text" class="field-input" value="Todos los campos">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Condición</label>
+              <select class="field-select">
+                <option>Que contenga</option>
+                <option>Que empiece con</option>
+                <option>Exacto</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-danger">⊘ Cancelar</button>
+              <button class="btn btn-primary">✓ Aplicar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-well">
+          <span class="empty-well-icon">📊</span>
+          <p>No hay registros para mostrar</p>
+          <p class="empty-sub">Sus aportaciones por temática aparecerán aquí una vez que las registre</p>
+          <button class="btn btn-primary" style="margin-top:20px;" onclick="goView('tematico')">Registrar aportación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AVISO DE PRIVACIDAD ── -->
+    <div class="view" id="view-privacidad">
+      <div class="breadcrumb">
+        <span>Legal</span><span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-cur">Aviso de privacidad</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Aviso de privacidad</div>
+          <div class="page-sub">Información sobre el tratamiento de sus datos personales</div>
+        </div>
+      </div>
+
+      <div class="card" style="overflow:hidden;">
+        <div class="pdf-chrome">
+          <button>☰</button>
+          <button>🔖</button>
+          <button title="Anterior">‹</button>
+          <div class="pdf-page-indicator">
+            <input class="pdf-page-input" value="1"> de 8
+          </div>
+          <button title="Siguiente">›</button>
+          <button>−</button>
+          <button>+</button>
+          <div class="pdf-chrome-spacer"></div>
+          <button>🔎</button>
+          <button>🖨️</button>
+          <button>💾</button>
+        </div>
+        <div class="pdf-body">
+          <div class="pdf-doc">
+            <div class="pdf-crest">
+              <div class="pdf-crest-icon">🏛️</div>
+              <div class="pdf-crest-name">Universidad Autónoma del Estado de México</div>
+            </div>
+            <div class="pdf-doc-title">AVISO DE PRIVACIDAD INTEGRAL</div>
+
+            <div class="pdf-section">
+              <h3>I. Denominación del responsable</h3>
+              <p>Universidad Autónoma del Estado de México en adelante, la Universidad.</p>
+            </div>
+
+            <div class="pdf-section">
+              <h3>II. Nombre y cargo del administrador</h3>
+              <ul>
+                <li>Nombre: M. en D. Hugo Edgar Chaparro Campos.</li>
+                <li>Cargo: Director.</li>
+                <li>Área: Dirección de Transparencia Universitaria.</li>
+              </ul>
+            </div>
+
+            <div class="pdf-section">
+              <h3>III. Sistema de datos personales</h3>
+              <ul>
+                <li>Sistema de Datos Personales de la Universidad.</li>
+              </ul>
+            </div>
+
+            <div class="pdf-section">
+              <h3>IV. Finalidad del tratamiento</h3>
+              <p>Los datos personales recabados serán utilizados para los fines propios de la consulta pública sobre la Reforma a la Ley de la UAEMéx, en estricto apego a la normatividad vigente en materia de protección de datos personales.</p>
+            </div>
+
+            <div class="pdf-footer">Página 1 de 8 · UAEMéx · Dirección de Transparencia Universitaria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+const articles = {
+  '1': 'La Universidad Autónoma del Estado de México es un organismo público descentralizado del Estado de México, establecida por esta Ley con personalidad jurídica y patrimonio propios, dotada de plena autonomía en su régimen interior en todo lo concerniente a sus aspectos académico, técnico, de gobierno, administrativo y económico.',
+  '2': 'La Universidad tiene por objeto generar, estudiar, preservar, transmitir y extender el conocimiento universal y estar al servicio de la sociedad, para contribuir al logro de sus fines y apoyar su desarrollo.',
+  '3': 'La Universidad goza de autonomía y tiene la facultad y la responsabilidad de gobernarse a sí misma; realizar sus fines de educar, investigar y difundir la cultura de acuerdo con los principios de este artículo.',
+  '4': 'Son fines de la Universidad: impartir la educación media superior y superior; llevar a cabo la investigación científica y humanística y la creación artística; extender los beneficios de la cultura.',
+  '5': 'El gobierno y la administración de la Universidad estarán a cargo de: el Rector, los Consejos Universitarios, el Consejo de Gobierno, las Autoridades Unipersonales y las Autoridades Colegiadas.'
+};
+
+function selSector(el) {
+  document.querySelectorAll('.sector-chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function refreshCap() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  document.getElementById('captchaVal').textContent = code;
+}
+
+function doLogin() {
+  document.getElementById('screen-login').style.display = 'none';
+  document.getElementById('screen-app').style.display = 'block';
+  goView('nueva');
+}
+
+function doLogout() {
+  closeMenu();
+  document.getElementById('screen-app').style.display = 'none';
+  document.getElementById('screen-login').style.display = 'grid';
+}
+
+function toggleMenu() {
+  event.stopPropagation();
+  document.getElementById('userMenu').classList.toggle('open');
+}
+
+function closeMenu() { document.getElementById('userMenu').classList.remove('open'); }
+
+document.addEventListener('click', closeMenu);
+
+const allViews = ['nueva','articulo','tematico','mis-articulo','mis-tematica','privacidad'];
+const sidebarIds = {
+  'nueva':'si-nueva','articulo':'si-articulo','tematico':'si-tematico',
+  'mis-articulo':'si-mis-articulo','mis-tematica':'si-mis-tematica','privacidad':'si-privacidad'
+};
+
+function goView(name) {
+  closeMenu();
+  allViews.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.classList.toggle('active', v === name);
+    const si = document.getElementById(sidebarIds[v]);
+    if (si) si.classList.toggle('active', v === name);
+  });
+}
+
+function onArtTipo(val) {
+  const numRow = document.getElementById('art-num-row');
+  const preview = document.getElementById('art-preview-box');
+  const propuesta = document.getElementById('art-propuesta-box');
+  const empty = document.getElementById('art-empty');
+  const lbl = document.getElementById('art-field-label');
+
+  numRow.style.display = (val === 'modificacion' || val === 'derogacion') ? 'block' : 'none';
+  preview.style.display = (val === 'modificacion' || val === 'derogacion') ? 'block' : 'none';
+  propuesta.style.display = val ? 'block' : 'none';
+  empty.style.display = val ? 'none' : 'block';
+
+  if (val === 'derogacion') {
+    lbl.innerHTML = 'Motivos de la derogación <span class="req">*</span>';
+    document.querySelector('#art-propuesta-box textarea').placeholder = 'Indique los motivos para derogar este artículo...';
+  } else if (val === 'modificacion') {
+    lbl.innerHTML = 'Texto propuesto <span class="req">*</span>';
+    document.querySelector('#art-propuesta-box textarea').placeholder = 'Redacte el texto que propone en sustitución...';
+  } else {
+    lbl.innerHTML = 'Propuesta <span class="req">*</span>';
+    document.querySelector('#art-propuesta-box textarea').placeholder = 'Redacte su propuesta...';
+  }
+}
+
+function updateArtPreview(val) {
+  const el = document.getElementById('art-preview-text');
+  const tag = el.previousElementSibling;
+  if (articles[val]) {
+    el.textContent = articles[val];
+    tag.textContent = 'Art. ' + val + 'º';
+  }
+}
+
+function onTemaTipo(val) {
+  const lbl = document.getElementById('tema-field-lbl');
+  if (val === 'derogacion') lbl.innerHTML = 'Motivos <span class="req">*</span>';
+  else lbl.innerHTML = 'Propuesta <span class="req">*</span>';
+}
+
+function selTheme(el) {
+  document.querySelectorAll('.theme-chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>

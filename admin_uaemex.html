@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin · Reforma Ley UAEMéx</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════ */
+:root {
+  /* navy deep + gold accent — "institutional authority" */
+  --navy:       #0f1f3d;
+  --navy2:      #1a3260;
+  --navy3:      #253f7a;
+  --navy-glow:  rgba(30,58,138,.12);
+  --gold:       #c49a1e;
+  --gold2:      #f0c040;
+  --gold-soft:  #fdf5dc;
+  --teal:       #0d7a6a;
+  --teal-soft:  #e0f5f1;
+  --rose:       #c53030;
+  --rose-soft:  #fff0f0;
+  --violet:     #6d3aaa;
+  --violet-soft:#f4eeff;
+
+  --bg:         #f4f5f7;
+  --sur:        #ffffff;
+  --sur2:       #f0f2f5;
+  --sur3:       #e8eaee;
+  --bdr:        rgba(15,31,61,.08);
+  --bdr2:       rgba(15,31,61,.14);
+  --tx:         #0f1f3d;
+  --tx2:        #3d4f6e;
+  --tx3:        #7a8aa8;
+
+  --sw: 256px;
+  --th: 60px;
+  --r1: 6px; --r2: 10px; --r3: 14px; --r4: 20px;
+  --s1: 0 1px 3px rgba(15,31,61,.06), 0 1px 2px rgba(15,31,61,.04);
+  --s2: 0 4px 16px rgba(15,31,61,.08), 0 2px 6px rgba(15,31,61,.04);
+  --s3: 0 16px 48px rgba(15,31,61,.14), 0 4px 12px rgba(15,31,61,.06);
+  --t:  .18s ease;
+}
+
+[data-theme="dark"] {
+  --navy:       #4e7fff;
+  --navy2:      #6b94ff;
+  --navy3:      #92b0ff;
+  --navy-glow:  rgba(78,127,255,.12);
+  --gold:       #f0c040;
+  --gold2:      #f9d96a;
+  --gold-soft:  rgba(240,192,64,.1);
+  --teal:       #2dd4bf;
+  --teal-soft:  rgba(45,212,191,.1);
+  --rose:       #fc6e6e;
+  --rose-soft:  rgba(252,110,110,.1);
+  --violet:     #b07eff;
+  --violet-soft:rgba(176,126,255,.1);
+
+  --bg:         #080e1a;
+  --sur:        #0f1a2e;
+  --sur2:       #152033;
+  --sur3:       #1c2a40;
+  --bdr:        rgba(255,255,255,.07);
+  --bdr2:       rgba(255,255,255,.12);
+  --tx:         #e8eef8;
+  --tx2:        #8ea4c8;
+  --tx3:        #4a607e;
+  --s3:         0 20px 60px rgba(0,0,0,.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.55;
+  transition: background var(--t), color var(--t);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════
+   LOGIN
+══════════════════════════════════════ */
+#screen-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+/* decorative left */
+.al-deco {
+  width: 44%;
+  background: var(--navy, #0f1f3d);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 52px;
+  overflow: hidden;
+}
+[data-theme="dark"] .al-deco { background: #080e1a; border-right: 1px solid var(--bdr); }
+
+.al-deco-geo {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.al-deco-geo::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  border: 72px solid rgba(255,255,255,.04);
+}
+.al-deco-geo::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 52px solid rgba(255,255,255,.03);
+}
+.al-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.al-brand {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 12px;
+}
+.al-brand-ico {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.al-brand-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 17px; color: white; line-height: 1.1;
+}
+.al-brand-name small {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+}
+
+.al-content { position: relative; z-index: 2; }
+.al-tag {
+  display: inline-block;
+  background: var(--gold2);
+  color: #3a2400;
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 20px;
+}
+.al-content h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 52px; font-weight: 400;
+  line-height: 1.0; color: white;
+  margin-bottom: 16px; letter-spacing: -1px;
+}
+.al-content h1 em { font-style: italic; color: var(--gold2); }
+.al-content p {
+  font-size: 13px; color: rgba(255,255,255,.45);
+  line-height: 1.7; max-width: 280px;
+}
+
+.al-stats {
+  position: relative; z-index: 2;
+  display: flex; gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.al-stat-n {
+  font-family: 'Instrument Serif', serif;
+  font-size: 34px; color: white; line-height: 1;
+}
+.al-stat-l {
+  font-size: 10.5px; color: rgba(255,255,255,.38);
+  margin-top: 3px; letter-spacing: .5px;
+}
+
+/* right panel */
+.al-form-side {
+  flex: 1;
+  background: var(--sur);
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 64px;
+  position: relative;
+  transition: background var(--t);
+}
+.al-theme-btn {
+  position: absolute; top: 24px; right: 24px;
+  width: 38px; height: 38px;
+  border: 1px solid var(--bdr2);
+  border-radius: var(--r2);
+  background: var(--sur2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--tx2);
+  transition: all var(--t);
+}
+.al-theme-btn:hover { background: var(--navy-glow); color: var(--navy); }
+
+.al-form { width: 100%; max-width: 360px; }
+
+.shield-wrap {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--navy, #0f1f3d) 0%, var(--navy2, #1a3260) 100%);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 28px var(--navy-glow);
+}
+
+.al-eyebrow {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--navy); margin-bottom: 6px;
+}
+.al-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px; color: var(--tx);
+  margin-bottom: 5px; letter-spacing: -.5px;
+}
+.al-sub { font-size: 13px; color: var(--tx3); margin-bottom: 32px; }
+
+.alert-box {
+  background: rgba(240,192,64,.1);
+  border: 1px solid rgba(240,192,64,.25);
+  border-left: 3px solid var(--gold2);
+  border-radius: 0 var(--r2) var(--r2) 0;
+  padding: 12px 14px;
+  font-size: 12px; color: var(--gold);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+
+.field-lbl {
+  display: block;
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--tx2); margin-bottom: 7px;
+}
+.field-inp {
+  width: 100%; height: 42px;
+  border: 1.5px solid var(--bdr2);
+  border-radius: var(--r2);
+  background: var(--sur);
+  color: var(--tx);
+  font-family: inherit; font-size: 14px;
+  padding: 0 14px; outline: none;
+  transition: all var(--t);
+  margin-bottom: 14px;
+}
+.field-inp:focus { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-glow); }
+.field-inp::placeholder { color: var(--tx3); }
+
+.btn-login-admin {
+  width: 100%; height: 46px;
+  background: var(--navy, #0f1f3d);
+  color: white; border: none;
+  border-radius: var(--r2);
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  letter-spacing: .3px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all var(--t);
+  margin-top: 4px;
+}
+.btn-login-admin:hover { background: var(--navy2, #1a3260); transform: translateY(-1px); box-shadow: 0 8px 24px var(--navy-glow); }
+.btn-login-admin:active { transform: scale(.99); }
+.login-note { margin-top: 16px; font-size: 11px; color: var(--tx3); text-align: center; }
+
+/* ══════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════ */
+#screen-app { display: none; min-height: 100vh; }
+.app-grid {
+  display: grid;
+  grid-template-rows: var(--th) 1fr;
+  grid-template-columns: var(--sw) 1fr;
+  min-height: 100vh;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  grid-column: 1 / -1;
+  height: var(--th);
+  background: var(--sur);
+  border-bottom: 1px solid var(--bdr);
+  display: flex; align-items: center;
+  position: sticky; top: 0; z-index: 200;
+  transition: background var(--t);
+}
+
+.tb-brand {
+  width: var(--sw);
+  height: 100%;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 20px;
+  border-right: 1px solid var(--bdr);
+  flex-shrink: 0;
+}
+.tb-brand-ico {
+  width: 32px; height: 32px;
+  background: var(--navy, #0f1f3d);
+  border-radius: var(--r1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.tb-brand-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 15px; color: var(--tx); line-height: 1.1;
+}
+.tb-brand-name small {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--tx3);
+}
+
+.tb-mid { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 22px; }
+.tb-search {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--sur2);
+  border: 1px solid var(--bdr);
+  border-radius: 20px;
+  padding: 0 14px; height: 34px;
+  max-width: 320px; width: 100%;
+  transition: all var(--t);
+}
+.tb-search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-glow); }
+.tb-search input { border: none; background: none; font-family: inherit; font-size: 13px; color: var(--tx); outline: none; flex: 1; }
+.tb-search input::placeholder { color: var(--tx3); }
+.tb-search-icon { font-size: 13px; color: var(--tx3); }
+
+.admin-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--navy-glow);
+  border: 1px solid rgba(15,31,61,.15);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--navy);
+}
+[data-theme="dark"] .admin-pill { border-color: rgba(78,127,255,.2); }
+.admin-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--navy); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+
+.tb-right { display: flex; align-items: center; gap: 5px; padding: 0 16px; }
+.tb-ico {
+  width: 34px; height: 34px;
+  border: 1px solid var(--bdr);
+  border-radius: var(--r2);
+  background: transparent; color: var(--tx2);
+  cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t); position: relative;
+}
+.tb-ico:hover { background: var(--sur2); color: var(--navy); }
+.notif-dot {
+  position: absolute; top: 7px; right: 7px;
+  width: 7px; height: 7px;
+  background: var(--rose); border-radius: 50%;
+  border: 1.5px solid var(--sur);
+}
+.tb-user {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--bdr);
+  border-radius: 20px; cursor: pointer;
+  transition: all var(--t); position: relative;
+}
+.tb-user:hover { background: var(--sur2); border-color: var(--bdr2); }
+.tb-av {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--navy, #0f1f3d);
+  color: white; font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.tb-uname { font-size: 12px; font-weight: 500; color: var(--tx); }
+.tb-caret { font-size: 8px; color: var(--tx3); }
+
+/* user dropdown */
+.udd {
+  display: none;
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: 230px;
+  background: var(--sur);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--r4);
+  box-shadow: var(--s3);
+  overflow: hidden; z-index: 300;
+}
+.udd.open { display: block; animation: ddIn .15s ease; }
+@keyframes ddIn { from { opacity:0; transform:translateY(-6px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+.udd-head { padding: 14px 16px; background: var(--navy-glow); border-bottom: 1px solid var(--bdr); }
+.udd-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+.udd-role { font-size: 11px; color: var(--tx3); margin-top: 2px; }
+.udd-item { display: flex; align-items: center; gap: 9px; padding: 10px 16px; font-size: 13px; color: var(--tx2); cursor: pointer; transition: all var(--t); border-bottom: 1px solid var(--bdr); }
+.udd-item:last-child { border-bottom: none; }
+.udd-item:hover { background: var(--sur2); color: var(--tx); }
+.udd-item.red { color: var(--rose); }
+.udd-item.red:hover { background: var(--rose-soft); }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  background: var(--sur);
+  border-right: 1px solid var(--bdr);
+  padding: 20px 12px;
+  position: sticky; top: var(--th);
+  height: calc(100vh - var(--th));
+  overflow-y: auto;
+  transition: background var(--t);
+}
+.sb-sec { margin-bottom: 26px; }
+.sb-lbl {
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--tx3); padding: 0 10px; margin-bottom: 5px;
+}
+.sb-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--r2);
+  cursor: pointer; font-size: 13px;
+  color: var(--tx2); transition: all var(--t);
+  position: relative; user-select: none;
+}
+.sb-item:hover { background: var(--sur2); color: var(--tx); }
+.sb-item.on {
+  background: var(--navy-glow);
+  color: var(--navy); font-weight: 600;
+}
+.sb-item.on::before {
+  content: '';
+  position: absolute; left: 0; top: 22%; bottom: 22%;
+  width: 2.5px; background: var(--navy);
+  border-radius: 0 2px 2px 0;
+}
+.sb-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+.sb-badge {
+  margin-left: auto;
+  min-width: 20px; height: 18px; padding: 0 5px;
+  background: var(--gold-soft);
+  color: var(--gold); border: 1px solid rgba(196,154,30,.2);
+  font-size: 9.5px; font-weight: 700;
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+}
+.sb-sep { height: 1px; background: var(--bdr); margin: 4px 10px 18px; }
+
+/* ─── MAIN ─── */
+.main { background: var(--bg); overflow-y: auto; padding: 28px 32px; transition: background var(--t); }
+.view { display: none; animation: fdIn .2s ease; }
+.view.on { display: block; }
+@keyframes fdIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── PAGE HEADER ─── */
+.pg-hd { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 26px; }
+.pg-crumb { font-size: 11px; color: var(--tx3); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+.pg-crumb-sep { opacity: .4; }
+.pg-crumb span:last-child { color: var(--navy); font-weight: 500; }
+.pg-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 30px; color: var(--tx);
+  letter-spacing: -.5px; line-height: 1.1;
+}
+.pg-sub { font-size: 13px; color: var(--tx3); margin-top: 4px; }
+.pg-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--sur);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r4);
+  box-shadow: var(--s1);
+  overflow: hidden;
+  transition: background var(--t), border-color var(--t);
+}
+.card-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--bdr);
+}
+.card-tag { display: flex; align-items: center; gap: 8px; }
+.card-dot { width: 8px; height: 8px; background: var(--navy); border-radius: 50%; box-shadow: 0 0 0 3px var(--navy-glow); }
+.card-lbl { font-size: 13px; font-weight: 600; color: var(--tx); }
+
+/* ─── STAT CARDS ─── */
+.stats-row { display: grid; gap: 14px; margin-bottom: 22px; }
+.stats-row.cols4 { grid-template-columns: repeat(4,1fr); }
+.stats-row.cols3 { grid-template-columns: repeat(3,1fr); }
+.stats-row.cols2 { grid-template-columns: repeat(2,1fr); }
+
+.stat-card {
+  background: var(--sur);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r3);
+  padding: 20px 22px;
+  box-shadow: var(--s1);
+  transition: all var(--t);
+  position: relative; overflow: hidden;
+}
+.stat-card:hover { box-shadow: var(--s2); transform: translateY(-1px); }
+.stat-card-stripe {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; border-radius: 3px 3px 0 0;
+}
+.stripe-navy { background: var(--navy); }
+.stripe-gold { background: linear-gradient(90deg,var(--gold),var(--gold2)); }
+.stripe-teal { background: var(--teal); }
+.stripe-rose { background: var(--rose); }
+.stripe-violet { background: var(--violet); }
+
+.stat-ico { font-size: 22px; margin-bottom: 14px; }
+.stat-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 40px; line-height: 1; color: var(--tx);
+  margin-bottom: 4px;
+}
+.stat-lbl { font-size: 11.5px; color: var(--tx3); font-weight: 500; }
+.stat-trend { font-size: 11px; margin-top: 10px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.trend-up { color: var(--teal); }
+.trend-dn { color: var(--rose); }
+.trend-neu { color: var(--tx3); }
+
+/* ─── CHART CARDS ─── */
+.chart-grid { display: grid; gap: 16px; margin-bottom: 16px; }
+.chart-grid.c2-1 { grid-template-columns: 2fr 1fr; }
+.chart-grid.c1-1 { grid-template-columns: 1fr 1fr; }
+.chart-grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.chart-grid.c1 { grid-template-columns: 1fr; }
+
+.chart-card {
+  background: var(--sur);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r3);
+  padding: 20px 22px;
+  box-shadow: var(--s1);
+}
+.chart-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.chart-title { font-size: 13.5px; font-weight: 600; color: var(--tx); }
+.chart-sub { font-size: 11px; color: var(--tx3); margin-top: 2px; }
+.chart-actions { display: flex; gap: 5px; }
+.chart-wrap { position: relative; }
+.h280 { height: 280px; }
+.h220 { height: 220px; }
+.h200 { height: 200px; }
+.h300 { height: 300px; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 16px; height: 34px;
+  border-radius: var(--r2);
+  border: 1px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all var(--t); white-space: nowrap;
+}
+.btn:active { transform: scale(.98); }
+.btn-navy { background: var(--navy, #0f1f3d); color: white; }
+.btn-navy:hover { filter: brightness(1.1); }
+.btn-gold { background: var(--gold2); color: #3a2400; }
+.btn-gold:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; border-color: var(--bdr2); color: var(--tx2); }
+.btn-ghost:hover { background: var(--sur2); color: var(--tx); }
+.btn-danger { background: var(--rose-soft); color: var(--rose); border-color: rgba(197,48,48,.15); }
+.btn-success { background: var(--teal-soft); color: var(--teal); border-color: rgba(13,122,106,.15); }
+.btn-sm { height: 28px; font-size: 11.5px; padding: 0 11px; }
+.btn-lg { height: 42px; font-size: 14px; padding: 0 22px; }
+
+/* ─── TABLE ─── */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th {
+  background: var(--sur2); color: var(--tx3);
+  font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 10px 16px; text-align: left;
+  border-bottom: 1px solid var(--bdr);
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid var(--bdr); transition: background var(--t); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--sur2); }
+tbody td { padding: 10px 16px; color: var(--tx2); vertical-align: middle; }
+.td-bold { font-weight: 600; color: var(--tx) !important; }
+.td-mono { font-family: monospace; font-size: 11.5px; color: var(--tx3) !important; }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-block; padding: 2px 9px;
+  border-radius: 20px; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  white-space: nowrap;
+}
+.badge-navy { background: var(--navy-glow); color: var(--navy); }
+.badge-gold { background: var(--gold-soft); color: var(--gold); }
+.badge-teal { background: var(--teal-soft); color: var(--teal); }
+.badge-rose { background: var(--rose-soft); color: var(--rose); }
+.badge-violet { background: var(--violet-soft); color: var(--violet); }
+
+/* ─── SEARCH/FILTER BAR ─── */
+.filter-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--bdr);
+  background: var(--sur2);
+  gap: 10px; flex-wrap: wrap;
+}
+.search-box {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--sur); border: 1px solid var(--bdr2);
+  border-radius: 20px; padding: 0 13px; height: 32px;
+  min-width: 240px; transition: all var(--t);
+}
+.search-box:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-glow); }
+.search-box input { border: none; background: none; font-family: inherit; font-size: 12.5px; color: var(--tx); outline: none; flex: 1; }
+.search-box input::placeholder { color: var(--tx3); }
+.filter-selects { display: flex; align-items: center; gap: 7px; }
+.fsel {
+  height: 32px; padding: 0 28px 0 10px;
+  border: 1px solid var(--bdr2); border-radius: var(--r2);
+  background: var(--sur); color: var(--tx);
+  font-family: inherit; font-size: 12px; outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%237a8aa8' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  transition: all var(--t);
+}
+.fsel:focus { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-glow); }
+
+/* ─── PROGRESS BARS ─── */
+.prog-item { margin-bottom: 14px; }
+.prog-hd { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.prog-name { font-size: 12.5px; font-weight: 500; color: var(--tx2); }
+.prog-val { font-size: 12.5px; font-weight: 700; color: var(--tx); }
+.prog-track { height: 6px; background: var(--sur3); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+/* ─── REPORT DOWNLOAD GRID ─── */
+.report-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 22px; }
+.report-tile {
+  background: var(--sur); border: 1px solid var(--bdr);
+  border-radius: var(--r3); padding: 22px;
+  box-shadow: var(--s1); cursor: pointer; transition: all var(--t);
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.report-tile:hover { box-shadow: var(--s2); transform: translateY(-2px); border-color: var(--bdr2); }
+.report-tile::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px; border-radius: 2px 2px 0 0; }
+.rt-navy::before { background: var(--navy); }
+.rt-gold::before { background: var(--gold2); }
+.rt-teal::before { background: var(--teal); }
+.rt-rose::before { background: var(--rose); }
+.rt-violet::before { background: var(--violet); }
+.report-ico { font-size: 30px; }
+.report-title { font-size: 14px; font-weight: 700; color: var(--tx); }
+.report-desc { font-size: 12px; color: var(--tx3); line-height: 1.55; flex: 1; }
+.report-cta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-top: 4px; }
+.cta-navy { color: var(--navy); }
+.cta-gold { color: var(--gold); }
+.cta-teal { color: var(--teal); }
+.cta-rose { color: var(--rose); }
+.cta-violet { color: var(--violet); }
+
+/* ─── FORM FIELDS ─── */
+.fg { margin-bottom: 16px; }
+.fl { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--tx2); margin-bottom: 6px; }
+.req { color: var(--gold); }
+.fi, .fs, .fta {
+  width: 100%; border: 1.5px solid var(--bdr2);
+  border-radius: var(--r2); background: var(--sur);
+  color: var(--tx); font-family: inherit; font-size: 13px;
+  padding: 9px 12px; outline: none; transition: all var(--t);
+}
+.fs { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%237a8aa8' d='M5 6L0 0h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.fta { min-height: 120px; resize: vertical; line-height: 1.6; }
+.fi:focus, .fs:focus, .fta:focus { border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-glow); }
+.fi::placeholder, .fta::placeholder { color: var(--tx3); }
+
+/* ─── TOGGLE SWITCH ─── */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--bdr); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info .tl { font-size: 13px; font-weight: 500; color: var(--tx); }
+.toggle-info .ts { font-size: 11.5px; color: var(--tx3); margin-top: 1px; }
+.toggle { width: 40px; height: 22px; background: var(--sur3); border-radius: 11px; position: relative; cursor: pointer; transition: background var(--t); flex-shrink: 0; }
+.toggle.on { background: var(--navy); }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: transform var(--t); box-shadow: var(--s1); }
+.toggle.on::after { transform: translateX(18px); }
+
+/* ─── ACTIVITY FEED ─── */
+.activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bdr); }
+.activity-item:last-child { border-bottom: none; }
+.act-ico { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.act-ico.navy { background: var(--navy-glow); }
+.act-ico.gold { background: var(--gold-soft); }
+.act-ico.teal { background: var(--teal-soft); }
+.act-ico.rose { background: var(--rose-soft); }
+.act-body { flex: 1; }
+.act-text { font-size: 13px; color: var(--tx2); line-height: 1.4; }
+.act-text strong { color: var(--tx); font-weight: 600; }
+.act-time { font-size: 11px; color: var(--tx3); margin-top: 3px; }
+
+/* ─── EMPTY STATE ─── */
+.empty { padding: 64px 24px; text-align: center; }
+.empty-ico { font-size: 40px; opacity: .2; margin-bottom: 14px; }
+.empty-title { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--tx2); margin-bottom: 5px; }
+.empty-sub { font-size: 13px; color: var(--tx3); max-width: 250px; margin: 0 auto 18px; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 22px; right: 22px;
+  background: var(--sur); border: 1px solid var(--bdr2);
+  color: var(--tx); padding: 11px 18px;
+  border-radius: var(--r3); box-shadow: var(--s3);
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 9px;
+  transform: translateY(80px) scale(.96); opacity: 0;
+  transition: all .28s cubic-bezier(.34,1.56,.64,1);
+  z-index: 999; max-width: 300px;
+}
+.toast.show { transform: translateY(0) scale(1); opacity: 1; }
+.toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); flex-shrink: 0; }
+
+/* scroll */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bdr2); border-radius: 3px; }
+
+/* two-col layout helper */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.col-left { padding: 22px; border-right: 1px solid var(--bdr); }
+.col-right { padding: 22px; background: var(--bg); transition: background var(--t); }
+.mb16 { margin-bottom: 16px; }
+.mb22 { margin-bottom: 22px; }
+.p22 { padding: 22px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN ADMIN
+══════════════════════════════════════════ -->
+<div id="screen-login">
+
+  <!-- Decorative left -->
+  <div class="al-deco">
+    <div class="al-deco-geo"></div>
+    <div class="al-grid"></div>
+
+    <div class="al-brand">
+      <div class="al-brand-ico">🛡️</div>
+      <div class="al-brand-name">
+        <small>UAEMéx — Admin</small>
+        Reforma a la Ley
+      </div>
+    </div>
+
+    <div class="al-content">
+      <div class="al-tag">Acceso restringido</div>
+      <h1>Panel de<br>Control<br><em>Admin</em></h1>
+      <p>Gestión centralizada de aportaciones, estadísticas, reportes y configuración del sistema de consulta pública.</p>
+    </div>
+
+    <div class="al-stats">
+      <div><div class="al-stat-n">847</div><div class="al-stat-l">Aportaciones</div></div>
+      <div><div class="al-stat-n">1,284</div><div class="al-stat-l">Usuarios</div></div>
+      <div><div class="al-stat-n">8</div><div class="al-stat-l">Ejes activos</div></div>
+    </div>
+  </div>
+
+  <!-- Form right -->
+  <div class="al-form-side">
+    <button class="al-theme-btn" onclick="toggleTheme()"><span id="ti-login">🌙</span></button>
+
+    <div class="al-form">
+      <div class="shield-wrap">🛡️</div>
+      <div class="al-eyebrow">Panel de administración</div>
+      <div class="al-title">Iniciar sesión</div>
+      <p class="al-sub">Credenciales exclusivas para administradores UAEMéx</p>
+
+      <div class="alert-box">
+        <span style="font-size:16px;flex-shrink:0">⚠️</span>
+        <span>Acceso restringido y auditado. Solo personal autorizado por la Dirección de Transparencia Universitaria.</span>
+      </div>
+
+      <label class="field-lbl">Correo institucional</label>
+      <input type="text" class="field-inp" placeholder="admin@uaemex.mx" value="admin@uaemex.mx">
+
+      <label class="field-lbl">Contraseña</label>
+      <input type="password" class="field-inp" placeholder="••••••••" value="••••••••">
+
+      <button class="btn-login-admin" onclick="doLogin()">
+        🔐 &nbsp;Ingresar al panel
+      </button>
+      <p class="login-note">Sesión auditada · UAEMéx — Dirección de Tecnologías de la Información</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP
+══════════════════════════════════════════ -->
+<div id="screen-app">
+<div class="app-grid">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="tb-brand">
+      <div class="tb-brand-ico">🛡️</div>
+      <div class="tb-brand-name">
+        <small>Panel Admin</small>
+        Reforma · UAEMéx
+      </div>
+    </div>
+    <div class="tb-mid">
+      <div class="tb-search">
+        <span class="tb-search-icon">🔍</span>
+        <input type="text" placeholder="Buscar aportaciones, usuarios, ejes...">
+      </div>
+      <div class="admin-pill">
+        <div class="admin-pill-dot"></div>
+        Administrador
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-ico" onclick="toggleTheme()"><span id="ti-app">🌙</span></button>
+      <button class="tb-ico" onclick="toast('Sin notificaciones nuevas')">
+        🔔
+        <div class="notif-dot"></div>
+      </button>
+      <div class="tb-user" onclick="toggleDD(event)">
+        <div class="tb-av">AD</div>
+        <span class="tb-uname">Admin UAEMéx</span>
+        <span class="tb-caret">▾</span>
+        <div class="udd" id="userDD">
+          <div class="udd-head">
+            <div class="udd-name">Administrador Sistema</div>
+            <div class="udd-role">Dirección de Transparencia · UAEMéx</div>
+          </div>
+          <div class="udd-item" onclick="goV('config')">⚙️ &nbsp;Configuración</div>
+          <div class="udd-item" onclick="toast('Exportando log de auditoría...')">📋 &nbsp;Log de auditoría</div>
+          <div class="udd-item" onclick="toast('Perfil de administrador')">👤 &nbsp;Mi perfil</div>
+          <div class="udd-item red" onclick="doLogout()">🚪 &nbsp;Cerrar sesión</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sb-sec">
+      <div class="sb-lbl">Principal</div>
+      <div class="sb-item on" id="sbi-dash" onclick="goV('dash')"><span class="sb-icon">📊</span>Dashboard</div>
+      <div class="sb-item" id="sbi-stats" onclick="goV('stats')"><span class="sb-icon">📈</span>Estadísticas</div>
+      <div class="sb-item" id="sbi-actividad" onclick="goV('actividad')"><span class="sb-icon">⚡</span>Actividad reciente</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Gestión</div>
+      <div class="sb-item" id="sbi-aport" onclick="goV('aport')"><span class="sb-icon">📝</span>Aportaciones<span class="sb-badge">847</span></div>
+      <div class="sb-item" id="sbi-users" onclick="goV('users')"><span class="sb-icon">👥</span>Usuarios<span class="sb-badge">1.2k</span></div>
+      <div class="sb-item" id="sbi-temas" onclick="goV('temas')"><span class="sb-icon">🗂️</span>Ejes temáticos</div>
+      <div class="sb-item" id="sbi-articulos" onclick="goV('articulos')"><span class="sb-icon">📄</span>Artículos</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Reportes</div>
+      <div class="sb-item" id="sbi-reports" onclick="goV('reports')"><span class="sb-icon">📋</span>Generar reportes</div>
+      <div class="sb-item" id="sbi-export" onclick="goV('export')"><span class="sb-icon">💾</span>Exportar datos</div>
+    </div>
+    <div class="sb-sep"></div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Sistema</div>
+      <div class="sb-item" id="sbi-config" onclick="goV('config')"><span class="sb-icon">⚙️</span>Configuración</div>
+    </div>
+  </nav>
+
+  <!-- ════ MAIN ════ -->
+  <main class="main">
+
+    <!-- ─── DASHBOARD ─── -->
+    <div class="view on" id="view-dash">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Panel Admin</span><span class="pg-crumb-sep">/</span><span>Dashboard</span></div>
+          <div class="pg-title">Dashboard</div>
+          <div class="pg-sub">Resumen ejecutivo del proceso de consulta pública · Actualizado hoy</div>
+        </div>
+        <div class="pg-actions">
+          <button class="btn btn-ghost" onclick="toast('Datos actualizados ✓')">↻ Actualizar</button>
+          <button class="btn btn-navy" onclick="toast('Generando reporte PDF ejecutivo...')">📥 Reporte rápido</button>
+        </div>
+      </div>
+
+      <div class="stats-row cols4">
+        <div class="stat-card"><div class="stat-card-stripe stripe-navy"></div><div class="stat-ico">📝</div><div class="stat-val">847</div><div class="stat-lbl">Total aportaciones</div><div class="stat-trend trend-up">↑ +12% esta semana</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-teal"></div><div class="stat-ico">👥</div><div class="stat-val">1,284</div><div class="stat-lbl">Usuarios registrados</div><div class="stat-trend trend-up">↑ +8% este mes</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-gold"></div><div class="stat-ico">🗂️</div><div class="stat-val">8</div><div class="stat-lbl">Ejes activos</div><div class="stat-trend trend-neu">Sin cambios</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-rose"></div><div class="stat-ico">⏳</div><div class="stat-val">34</div><div class="stat-lbl">Pendientes revisión</div><div class="stat-trend trend-dn">↓ −5 desde ayer</div></div>
+      </div>
+
+      <div class="chart-grid c2-1 mb16">
+        <div class="chart-card">
+          <div class="chart-head">
+            <div><div class="chart-title">Aportaciones por semana</div><div class="chart-sub">Últimas 8 semanas · barras comparativas</div></div>
+            <div class="chart-actions"><button class="btn btn-ghost btn-sm" onclick="toast('Descargando imagen...')">↓ PNG</button></div>
+          </div>
+          <div class="chart-wrap h280"><canvas id="cWeekly"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Por sector</div><div class="chart-sub">Distribución actual</div></div></div>
+          <div class="chart-wrap h280"><canvas id="cSector"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-grid c1-1">
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Por eje temático</div><div class="chart-sub">Participación relativa</div></div></div>
+          <div class="chart-wrap h220"><canvas id="cTemas"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Tipo de solicitud</div><div class="chart-sub">Nueva · Modificación · Derogación</div></div></div>
+          <div class="chart-wrap h220"><canvas id="cTipo"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ESTADÍSTICAS ─── -->
+    <div class="view" id="view-stats">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Panel Admin</span><span class="pg-crumb-sep">/</span><span>Estadísticas</span></div>
+          <div class="pg-title">Estadísticas detalladas</div>
+          <div class="pg-sub">Análisis cuantitativo de la participación ciudadana universitaria</div>
+        </div>
+        <div class="pg-actions">
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-ghost btn-sm">7d</button>
+            <button class="btn btn-navy btn-sm">30d</button>
+            <button class="btn btn-ghost btn-sm">90d</button>
+            <button class="btn btn-ghost btn-sm">Todo</button>
+          </div>
+          <button class="btn btn-navy" onclick="toast('Exportando estadísticas...')">📥 Exportar</button>
+        </div>
+      </div>
+
+      <div class="stats-row cols3">
+        <div class="stat-card"><div class="stat-card-stripe stripe-teal"></div><div class="stat-ico">🎓</div><div class="stat-val">412</div><div class="stat-lbl">Alumnado</div><div class="stat-trend trend-up">48.6 % del total</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-navy"></div><div class="stat-ico">📚</div><div class="stat-val">289</div><div class="stat-lbl">Personal Académico</div><div class="stat-trend trend-up">34.1 % del total</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-gold"></div><div class="stat-ico">💼</div><div class="stat-val">146</div><div class="stat-lbl">Personal Administrativo</div><div class="stat-trend trend-up">17.2 % del total</div></div>
+      </div>
+
+      <div class="chart-grid c1 mb16">
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Participación acumulada</div><div class="chart-sub">Últimos 30 días</div></div></div>
+          <div class="chart-wrap h300"><canvas id="cDaily"></canvas></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Participación por eje temático</div><div class="chart-sub">Porcentaje relativo respecto al total</div></div></div>
+        <div style="padding:6px 4px 14px">
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🎓 Régimen Académico</span><span class="prog-val">201</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--navy)"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🏛️ Autonomía y Gobernanza</span><span class="prog-val">142</span></div><div class="prog-track"><div class="prog-fill" style="width:70%;background:var(--teal)"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">📊 Transparencia</span><span class="prog-val">108</span></div><div class="prog-track"><div class="prog-fill" style="width:53%;background:var(--gold)"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🤝 Derechos e Inclusión</span><span class="prog-val">89</span></div><div class="prog-track"><div class="prog-fill" style="width:44%;background:var(--violet)"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🛡️ Seguridad y Bienestar</span><span class="prog-val">78</span></div><div class="prog-track"><div class="prog-fill" style="width:38%;background:#0891b2"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🔬 Investigación y Ciencia</span><span class="prog-val">68</span></div><div class="prog-track"><div class="prog-fill" style="width:33%;background:#7c3aed"></div></div></div>
+          <div class="prog-item"><div class="prog-hd"><span class="prog-name">🌐 Vinculación Social</span><span class="prog-val">54</span></div><div class="prog-track"><div class="prog-fill" style="width:26%;background:#b45309"></div></div></div>
+          <div class="prog-item" style="margin-bottom:0"><div class="prog-hd"><span class="prog-name">🌿 Sustentabilidad</span><span class="prog-val">52</span></div><div class="prog-track"><div class="prog-fill" style="width:25%;background:#16a34a"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ACTIVIDAD ─── -->
+    <div class="view" id="view-actividad">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Panel Admin</span><span class="pg-crumb-sep">/</span><span>Actividad reciente</span></div>
+          <div class="pg-title">Actividad reciente</div>
+          <div class="pg-sub">Últimas acciones registradas en el sistema</div>
+        </div>
+        <button class="btn btn-ghost" onclick="toast('Actualizando feed...')">↻ Actualizar</button>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Aportaciones recientes</span></div><span class="badge badge-navy">En vivo</span></div>
+          <div style="padding:0 20px">
+            <div class="activity-item"><div class="act-ico teal">📝</div><div class="act-body"><div class="act-text"><strong>García López, María</strong> registró una nueva aportación en <strong>Régimen Académico</strong></div><div class="act-time">Hace 5 minutos · Alumnado</div></div></div>
+            <div class="activity-item"><div class="act-ico navy">📝</div><div class="act-body"><div class="act-text"><strong>Hernández Torres, Juan</strong> propuso modificación al <strong>Artículo 3º</strong></div><div class="act-time">Hace 12 minutos · Académico</div></div></div>
+            <div class="activity-item"><div class="act-ico gold">📝</div><div class="act-body"><div class="act-text"><strong>Rodríguez Sánchez, Ana</strong> solicitó derogación de <strong>Artículo 7º</strong></div><div class="act-time">Hace 28 minutos · Administrativo</div></div></div>
+            <div class="activity-item"><div class="act-ico teal">📝</div><div class="act-body"><div class="act-text"><strong>Martínez Pérez, Carlos</strong> aportó en eje <strong>Derechos e Inclusión</strong></div><div class="act-time">Hace 41 minutos · Alumnado</div></div></div>
+            <div class="activity-item"><div class="act-ico navy">📝</div><div class="act-body"><div class="act-text"><strong>López Ramírez, Sandra</strong> registró nueva aportación en <strong>Investigación</strong></div><div class="act-time">Hace 1 hora · Académico</div></div></div>
+            <div class="activity-item"><div class="act-ico rose">📝</div><div class="act-body"><div class="act-text"><strong>González Mora, Pedro</strong> adjuntó documento a su aportación</div><div class="act-time">Hace 2 horas · Alumnado</div></div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Accesos al sistema</span></div></div>
+            <div style="padding:0 20px">
+              <div class="activity-item"><div class="act-ico navy">🔐</div><div class="act-body"><div class="act-text">Nuevo inicio de sesión desde <strong>Ciudad Universitaria</strong></div><div class="act-time">Hoy, 09:14 am</div></div></div>
+              <div class="activity-item"><div class="act-ico teal">✅</div><div class="act-body"><div class="act-text">Verificación CAPTCHA exitosa · <strong>87 accesos</strong> hoy</div><div class="act-time">Actualizado hace 3 min</div></div></div>
+              <div class="activity-item"><div class="act-ico rose">⚠️</div><div class="act-body"><div class="act-text"><strong>2 intentos fallidos</strong> de acceso registrados</div><div class="act-time">Hoy, 08:32 am</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Resumen del día</span></div></div>
+            <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--tx2)">Aportaciones hoy</span><span style="font-weight:700;color:var(--tx);font-size:16px">38</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--tx2)">Nuevos usuarios</span><span style="font-weight:700;color:var(--tx);font-size:16px">14</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--tx2)">Documentos subidos</span><span style="font-weight:700;color:var(--tx);font-size:16px">22</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--tx2)">Sesiones activas</span><span class="badge badge-teal">87 en línea</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── APORTACIONES ─── -->
+    <div class="view" id="view-aport">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Gestión</span><span class="pg-crumb-sep">/</span><span>Aportaciones</span></div>
+          <div class="pg-title">Todas las aportaciones</div>
+          <div class="pg-sub">847 registros totales — con filtrado, búsqueda y exportación</div>
+        </div>
+        <div class="pg-actions">
+          <button class="btn btn-ghost" onclick="toast('Exportando CSV...')">📥 CSV</button>
+          <button class="btn btn-ghost" onclick="toast('Exportando Excel...')">📊 Excel</button>
+          <button class="btn btn-navy" onclick="toast('Generando reporte PDF...')">📄 PDF</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="filter-bar">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="search-box"><span style="color:var(--tx3);font-size:12px">🔍</span><input type="text" placeholder="Buscar por nombre, eje, tipo..."></div>
+            <div class="filter-selects">
+              <select class="fsel"><option>Todos los sectores</option><option>Alumnado</option><option>Académico</option><option>Administrativo</option></select>
+              <select class="fsel"><option>Todos los ejes</option><option>Autonomía</option><option>Académico</option><option>Investigación</option><option>Transparencia</option></select>
+              <select class="fsel"><option>Todos los tipos</option><option>Nueva aportación</option><option>Modificación</option><option>Derogación</option></select>
+              <select class="fsel"><option>Todos los estados</option><option>Pendiente</option><option>Revisado</option><option>Aprobado</option></select>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm">↻ Limpiar</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Usuario</th><th>Sector</th><th>Tipo</th><th>Eje / Artículo</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="tbl-aport"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── USUARIOS ─── -->
+    <div class="view" id="view-users">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Gestión</span><span class="pg-crumb-sep">/</span><span>Usuarios</span></div>
+          <div class="pg-title">Usuarios registrados</div>
+          <div class="pg-sub">1,284 cuentas en el sistema</div>
+        </div>
+        <div class="pg-actions">
+          <button class="btn btn-ghost" onclick="toast('Exportando lista...')">📥 Exportar</button>
+        </div>
+      </div>
+      <div class="stats-row cols3 mb22">
+        <div class="stat-card"><div class="stat-card-stripe stripe-teal"></div><div class="stat-ico">✅</div><div class="stat-val">1,247</div><div class="stat-lbl">Activos</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-rose"></div><div class="stat-ico">⛔</div><div class="stat-val">37</div><div class="stat-lbl">Inactivos</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-navy"></div><div class="stat-ico">🛡️</div><div class="stat-val">12</div><div class="stat-lbl">Administradores</div></div>
+      </div>
+      <div class="card">
+        <div class="filter-bar">
+          <div class="search-box"><span style="color:var(--tx3);font-size:12px">🔍</span><input type="text" placeholder="Buscar usuario por nombre o correo..."></div>
+          <div class="filter-selects">
+            <select class="fsel"><option>Todos los sectores</option><option>Alumnado</option><option>Académico</option><option>Administrativo</option></select>
+            <select class="fsel"><option>Todos los estados</option><option>Activo</option><option>Inactivo</option></select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nombre</th><th>Sector</th><th>Correo</th><th>Aportaciones</th><th>Último acceso</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="tbl-users"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── EJES TEMÁTICOS ─── -->
+    <div class="view" id="view-temas">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Gestión</span><span class="pg-crumb-sep">/</span><span>Ejes temáticos</span></div>
+          <div class="pg-title">Ejes temáticos</div>
+          <div class="pg-sub">Monitoreo y estadísticas por eje de participación</div>
+        </div>
+      </div>
+      <div class="stats-row cols4">
+        <div class="stat-card"><div class="stat-card-stripe stripe-navy"></div><div class="stat-ico">🎓</div><div class="stat-val">201</div><div class="stat-lbl">Régimen Académico</div><div class="stat-trend trend-up">↑ Más activo</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-teal"></div><div class="stat-ico">🏛️</div><div class="stat-val">142</div><div class="stat-lbl">Autonomía</div><div class="stat-trend trend-up">↑ 2do lugar</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-gold"></div><div class="stat-ico">📊</div><div class="stat-val">108</div><div class="stat-lbl">Transparencia</div><div class="stat-trend trend-up">↑ 15%</div></div>
+        <div class="stat-card"><div class="stat-card-stripe stripe-rose"></div><div class="stat-ico">🌿</div><div class="stat-val">52</div><div class="stat-lbl">Sustentabilidad</div><div class="stat-trend trend-dn">↓ Menos activo</div></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><div><div class="chart-title">Aportaciones por eje temático — comparativa horizontal</div><div class="chart-sub">Total de aportaciones recibidas por cada eje</div></div><button class="btn btn-ghost btn-sm" onclick="toast('Descargando gráfica...')">↓ PNG</button></div>
+        <div class="chart-wrap h300"><canvas id="cTemasHoriz"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ─── ARTÍCULOS ─── -->
+    <div class="view" id="view-articulos">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Gestión</span><span class="pg-crumb-sep">/</span><span>Artículos</span></div>
+          <div class="pg-title">Artículos de la Ley</div>
+          <div class="pg-sub">Aportaciones recibidas por artículo específico</div>
+        </div>
+      </div>
+      <div class="chart-grid c1-1 mb16">
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Top artículos más referenciados</div><div class="chart-sub">Por número de aportaciones</div></div></div>
+          <div class="chart-wrap h220"><canvas id="cArts"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><div><div class="chart-title">Tipo de solicitud por artículo</div><div class="chart-sub">Nueva · Modificación · Derogación</div></div></div>
+          <div class="chart-wrap h220"><canvas id="cArts2"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Artículos con más aportaciones</span></div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Artículo</th><th>Descripción resumida</th><th>Nuevas</th><th>Modificaciones</th><th>Derogaciones</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td class="td-bold">Art. 1º</td><td>Naturaleza jurídica de la Universidad</td><td>32</td><td>28</td><td>4</td><td class="td-bold">64</td></tr>
+              <tr><td class="td-bold">Art. 3º</td><td>Autonomía universitaria</td><td>18</td><td>41</td><td>6</td><td class="td-bold">65</td></tr>
+              <tr><td class="td-bold">Art. 5º</td><td>Gobierno universitario</td><td>12</td><td>35</td><td>3</td><td class="td-bold">50</td></tr>
+              <tr><td class="td-bold">Art. 7º</td><td>Fines y objetivos</td><td>22</td><td>19</td><td>8</td><td class="td-bold">49</td></tr>
+              <tr><td class="td-bold">Art. 2º</td><td>Objeto de la Universidad</td><td>15</td><td>24</td><td>2</td><td class="td-bold">41</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── REPORTES ─── -->
+    <div class="view" id="view-reports">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Reportes</span><span class="pg-crumb-sep">/</span><span>Generar reportes</span></div>
+          <div class="pg-title">Generar reportes</div>
+          <div class="pg-sub">Descargue reportes en distintos formatos y con diferentes niveles de detalle</div>
+        </div>
+      </div>
+      <div class="report-grid">
+        <div class="report-tile rt-navy" onclick="toast('Generando reporte completo PDF...')"><div class="report-ico">📄</div><div class="report-title">Reporte completo</div><div class="report-desc">Todas las aportaciones con detalle completo: sector, eje, tipo, texto y fecha de registro.</div><div class="report-cta cta-navy">📥 Descargar PDF →</div></div>
+        <div class="report-tile rt-teal" onclick="toast('Generando estadísticas Excel...')"><div class="report-ico">📊</div><div class="report-title">Estadísticas Excel</div><div class="report-desc">Tablas dinámicas y gráficas con estadísticas por sector, eje y período de tiempo.</div><div class="report-cta cta-teal">📥 Descargar Excel →</div></div>
+        <div class="report-tile rt-gold" onclick="toast('Generando reporte por eje...')"><div class="report-ico">🗂️</div><div class="report-title">Por eje temático</div><div class="report-desc">Desglose de aportaciones agrupadas y resumidas por cada uno de los 8 ejes temáticos.</div><div class="report-cta cta-gold">📥 Descargar PDF →</div></div>
+        <div class="report-tile rt-navy" onclick="toast('Generando reporte por sector...')"><div class="report-ico">👥</div><div class="report-title">Por sector</div><div class="report-desc">Análisis comparativo de la participación de alumnado, académicos y administrativos.</div><div class="report-cta cta-navy">📥 Descargar PDF →</div></div>
+        <div class="report-tile rt-violet" onclick="toast('Generando informe ejecutivo...')"><div class="report-ico">📋</div><div class="report-title">Informe ejecutivo</div><div class="report-desc">Resumen ejecutivo con hallazgos principales, tendencias y recomendaciones editoriales.</div><div class="report-cta cta-violet">📥 Descargar PDF →</div></div>
+        <div class="report-tile rt-teal" onclick="toast('Exportando CSV completo...')"><div class="report-ico">💾</div><div class="report-title">Datos crudos CSV</div><div class="report-desc">Exportación completa de la base de datos en formato CSV para análisis externo.</div><div class="report-cta cta-teal">📥 Descargar CSV →</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Últimos reportes generados</span></div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Generado por</th><th>Fecha y hora</th><th>Formato</th><th>Tamaño</th><th>Acción</th></tr></thead>
+            <tbody>
+              <tr><td class="td-bold">Reporte completo</td><td>Admin UAEMéx</td><td>Hoy, 10:32 am</td><td><span class="badge badge-rose">PDF</span></td><td style="color:var(--tx3)">2.4 MB</td><td><button class="btn btn-ghost btn-sm" onclick="toast('Descargando...')">↓ Descargar</button></td></tr>
+              <tr><td class="td-bold">Estadísticas semanales</td><td>Admin UAEMéx</td><td>Ayer, 4:15 pm</td><td><span class="badge badge-teal">Excel</span></td><td style="color:var(--tx3)">680 KB</td><td><button class="btn btn-ghost btn-sm" onclick="toast('Descargando...')">↓ Descargar</button></td></tr>
+              <tr><td class="td-bold">Datos crudos</td><td>Admin UAEMéx</td><td>15/03/2025</td><td><span class="badge badge-navy">CSV</span></td><td style="color:var(--tx3)">1.1 MB</td><td><button class="btn btn-ghost btn-sm" onclick="toast('Descargando...')">↓ Descargar</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── EXPORTAR ─── -->
+    <div class="view" id="view-export">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Reportes</span><span class="pg-crumb-sep">/</span><span>Exportar datos</span></div>
+          <div class="pg-title">Exportar datos</div>
+          <div class="pg-sub">Configure y genere exportaciones personalizadas con filtros avanzados</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Configurar exportación</span></div></div>
+        <div class="two-col">
+          <div class="col-left">
+            <div class="fg"><label class="fl">Formato de salida</label><select class="fs"><option>PDF</option><option>Excel (.xlsx)</option><option>CSV</option><option>JSON</option><option>Word (.docx)</option></select></div>
+            <div class="fg"><label class="fl">Rango de fechas</label><select class="fs"><option>Últimos 7 días</option><option>Últimos 30 días</option><option>Últimos 90 días</option><option>Todo el período</option><option>Rango personalizado</option></select></div>
+            <div class="fg"><label class="fl">Sector</label><select class="fs"><option>Todos los sectores</option><option>Alumnado</option><option>Personal Académico</option><option>Personal Administrativo</option></select></div>
+            <div class="fg"><label class="fl">Eje temático</label><select class="fs"><option>Todos los ejes</option><option>Autonomía y Gobernanza</option><option>Derechos e Inclusión</option><option>Régimen Académico</option><option>Investigación</option><option>Vinculación Social</option><option>Transparencia</option><option>Sustentabilidad</option><option>Seguridad</option></select></div>
+            <div class="fg"><label class="fl">Tipo de aportación</label><select class="fs"><option>Todas</option><option>Nueva aportación</option><option>Modificación de artículo</option><option>Derogación del artículo</option></select></div>
+            <div class="fg"><label class="fl">Estado</label><select class="fs"><option>Todos</option><option>Pendiente</option><option>Revisado</option><option>Aprobado</option></select></div>
+            <button class="btn btn-navy btn-lg" style="width:100%;justify-content:center" onclick="toast('Generando exportación personalizada...')">📥 &nbsp;Generar y descargar</button>
+          </div>
+          <div class="col-right">
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tx2);margin-bottom:16px">Campos a incluir</div>
+            <div style="display:flex;flex-direction:column;gap:0">
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> ID de aportación</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Nombre del usuario</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Sector</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Tipo de solicitud</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Eje temático / Artículo</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Propuesta (texto completo)</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" style="accent-color:var(--navy)"> Documento adjunto (URL)</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" checked style="accent-color:var(--navy)"> Fecha de registro</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0;border-bottom:1px solid var(--bdr)"><input type="checkbox" style="accent-color:var(--navy)"> Estado de revisión</label>
+              <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--tx2);cursor:pointer;padding:9px 0"><input type="checkbox" style="accent-color:var(--navy)"> Dirección IP de registro</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CONFIGURACIÓN ─── -->
+    <div class="view" id="view-config">
+      <div class="pg-hd">
+        <div>
+          <div class="pg-crumb"><span>Sistema</span><span class="pg-crumb-sep">/</span><span>Configuración</span></div>
+          <div class="pg-title">Configuración del sistema</div>
+          <div class="pg-sub">Parámetros generales del proceso de consulta pública</div>
+        </div>
+        <button class="btn btn-navy" onclick="toast('Configuración guardada correctamente ✓')">💾 Guardar cambios</button>
+      </div>
+
+      <div class="two-col mb22">
+        <div class="card">
+          <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Período de consulta</span></div></div>
+          <div class="p22">
+            <div class="fg"><label class="fl">Fecha de inicio</label><input type="text" class="fi" value="01 de marzo, 2025"></div>
+            <div class="fg"><label class="fl">Fecha de cierre</label><input type="text" class="fi" value="31 de agosto, 2025"></div>
+            <div class="fg"><label class="fl">Estado del sistema</label><select class="fs"><option selected>✅ Activo — Recibiendo aportaciones</option><option>⏸ Pausado temporalmente</option><option>🔒 Cerrado — Consulta finalizada</option></select></div>
+            <div class="fg"><label class="fl">Máx. aportaciones por usuario</label><input type="text" class="fi" value="Sin límite"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Correo y notificaciones</span></div></div>
+          <div class="p22">
+            <div class="fg"><label class="fl">Correo de notificaciones</label><input type="text" class="fi" value="reforma@uaemex.mx"></div>
+            <div class="fg"><label class="fl">CC adicional</label><input type="text" class="fi" placeholder="otro@uaemex.mx"></div>
+            <div class="fg"><label class="fl">Frecuencia de reportes automáticos</label><select class="fs"><option>Diario</option><option selected>Semanal</option><option>Mensual</option><option>Desactivado</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb22">
+        <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Opciones del sistema</span></div></div>
+        <div class="p22">
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">Notificar nueva aportación</div><div class="ts">Enviar correo al admin por cada nueva aportación registrada</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">Reporte semanal automático</div><div class="ts">Generar y enviar reporte PDF cada lunes a las 8:00 am</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">Permitir adjuntar documentos</div><div class="ts">Los usuarios pueden adjuntar archivos PDF o DOCX a sus aportaciones</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">CAPTCHA en acceso de usuarios</div><div class="ts">Requerir verificación CAPTCHA al iniciar sesión</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">Alertas de intentos fallidos</div><div class="ts">Notificar si hay más de 5 intentos fallidos de acceso consecutivos</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="tl">Modo mantenimiento</div><div class="ts">Mostrar página de mantenimiento a los usuarios mientras dure</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><div class="card-tag"><div class="card-dot"></div><span class="card-lbl">Zona de peligro</span></div></div>
+        <div class="p22" style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--rose-soft);border-radius:var(--r3);border:1px solid rgba(197,48,48,.12)">
+            <div><div style="font-size:13px;font-weight:600;color:var(--rose)">Restablecer estadísticas de prueba</div><div style="font-size:12px;color:var(--tx3);margin-top:2px">Elimina únicamente los registros marcados como prueba</div></div>
+            <button class="btn btn-danger" onclick="toast('⚠️ Acción requerida: confirme en modal')">Restablecer</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--rose-soft);border-radius:var(--r3);border:1px solid rgba(197,48,48,.12)">
+            <div><div style="font-size:13px;font-weight:600;color:var(--rose)">Cerrar proceso de consulta</div><div style="font-size:12px;color:var(--tx3);margin-top:2px">Acción irreversible — cierra el sistema a nuevas aportaciones</div></div>
+            <button class="btn btn-danger" onclick="toast('⚠️ Acción irreversible: confirme en modal')">Cerrar consulta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"><div class="toast-dot"></div><span id="toastMsg">Listo</span></div>
+
+<script>
+/* ─── DATA ─── */
+const APORTS=[{id:'A-0847',u:'García López, María',sec:'Alumnado',tipo:'Modificación',eje:'Régimen Académico',f:'12/03/2025',st:'Revisado'},{id:'A-0846',u:'Hernández Torres, Juan',sec:'Académico',tipo:'Nueva aportación',eje:'Autonomía',f:'13/03/2025',st:'Pendiente'},{id:'A-0845',u:'Rodríguez Sánchez, Ana',sec:'Administrativo',tipo:'Derogación',eje:'Transparencia',f:'14/03/2025',st:'Aprobado'},{id:'A-0844',u:'Martínez Pérez, Carlos',sec:'Alumnado',tipo:'Modificación',eje:'Derechos',f:'15/03/2025',st:'Pendiente'},{id:'A-0843',u:'López Ramírez, Sandra',sec:'Académico',tipo:'Nueva aportación',eje:'Investigación',f:'16/03/2025',st:'Revisado'},{id:'A-0842',u:'González Mora, Pedro',sec:'Alumnado',tipo:'Modificación',eje:'Seguridad',f:'17/03/2025',st:'Aprobado'},{id:'A-0841',u:'Sánchez Ruiz, Elena',sec:'Académico',tipo:'Nueva aportación',eje:'Vinculación',f:'17/03/2025',st:'Pendiente'},{id:'A-0840',u:'Torres Vega, Miguel',sec:'Alumnado',tipo:'Modificación',eje:'Régimen Académico',f:'18/03/2025',st:'Aprobado'}];
+const USERS=[{n:'García López, María',sec:'Alumnado',e:'garcia@uaemex.mx',a:3,l:'Hoy',st:'Activo'},{n:'Hernández Torres, Juan',sec:'Académico',e:'hernandez@uaemex.mx',a:7,l:'Ayer',st:'Activo'},{n:'Rodríguez Sánchez, Ana',sec:'Administrativo',e:'rodriguez@uaemex.mx',a:1,l:'Hace 3 días',st:'Activo'},{n:'Martínez Pérez, Carlos',sec:'Alumnado',e:'martinez@uaemex.mx',a:2,l:'Hoy',st:'Activo'},{n:'López Ramírez, Sandra',sec:'Académico',e:'lopez@uaemex.mx',a:9,l:'Hace 2 días',st:'Inactivo'},{n:'González Mora, Pedro',sec:'Alumnado',e:'gonzalez@uaemex.mx',a:4,l:'Hoy',st:'Activo'},{n:'Sánchez Ruiz, Elena',sec:'Académico',e:'sanchez@uaemex.mx',a:5,l:'Ayer',st:'Activo'}];
+
+/* ─── NAV ─── */
+const VIEWS=['dash','stats','actividad','aport','users','temas','articulos','reports','export','config'];
+function goV(n){
+  closeDD();
+  VIEWS.forEach(v=>{document.getElementById('view-'+v)?.classList.toggle('on',v===n);document.getElementById('sbi-'+v)?.classList.toggle('on',v===n)});
+  if(n==='aport')fillAport();
+  if(n==='users')fillUsers();
+  if(n==='dash'||n==='temas'||n==='articulos'||n==='stats')setTimeout(()=>initCharts(n),60);
+}
+
+/* ─── LOGIN ─── */
+function doLogin(){
+  document.getElementById('screen-login').style.display='none';
+  document.getElementById('screen-app').style.display='block';
+  goV('dash');
+}
+function doLogout(){
+  document.getElementById('screen-app').style.display='none';
+  document.getElementById('screen-login').style.display='flex';
+  if(window._C)window._C.forEach(c=>{try{c.destroy()}catch(e){}});
+  window._C=[];
+}
+
+/* ─── DROPDOWN ─── */
+function toggleDD(e){e.stopPropagation();document.getElementById('userDD').classList.toggle('open')}
+function closeDD(){document.getElementById('userDD')?.classList.remove('open')}
+document.addEventListener('click',closeDD);
+
+/* ─── THEME ─── */
+let dark=false,tT;
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  const ic=dark?'☀️':'🌙';
+  ['ti-login','ti-app'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ic});
+  if(window._C)window._C.forEach(c=>{try{c.destroy()}catch(e){}});
+  window._C=[];
+  const cur=document.querySelector('.view.on')?.id?.replace('view-','');
+  if(cur)setTimeout(()=>initCharts(cur),60);
+}
+
+/* ─── TOAST ─── */
+function toast(msg){
+  const el=document.getElementById('toastEl');
+  document.getElementById('toastMsg').textContent=msg;
+  el.classList.add('show');clearTimeout(tT);
+  tT=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+/* ─── TABLES ─── */
+const scBadge={Alumnado:'badge-teal',Académico:'badge-navy',Administrativo:'badge-gold'};
+const stBadge={Revisado:'badge-gold',Pendiente:'badge-violet',Aprobado:'badge-teal',Pendiente2:'badge-rose'};
+const stBadgeMap={Revisado:'badge-gold',Pendiente:'badge-violet',Aprobado:'badge-teal'};
+function fillAport(){
+  const tb=document.getElementById('tbl-aport');if(!tb)return;
+  tb.innerHTML=APORTS.map(a=>`<tr>
+    <td class="td-mono">${a.id}</td>
+    <td class="td-bold">${a.u}</td>
+    <td><span class="badge ${scBadge[a.sec]||'badge-navy'}">${a.sec}</span></td>
+    <td>${a.tipo}</td>
+    <td style="color:var(--tx2)">${a.eje}</td>
+    <td style="color:var(--tx3)">${a.f}</td>
+    <td><span class="badge ${stBadgeMap[a.st]||'badge-navy'}">${a.st}</span></td>
+    <td style="display:flex;gap:5px">
+      <button class="btn btn-ghost btn-sm" onclick="toast('Abriendo aportación ${a.id}...')">Ver</button>
+      <button class="btn btn-success btn-sm" onclick="toast('Aportación ${a.id} aprobada ✓')">✓</button>
+    </td>
+  </tr>`).join('');
+}
+function fillUsers(){
+  const tb=document.getElementById('tbl-users');if(!tb)return;
+  tb.innerHTML=USERS.map(u=>`<tr>
+    <td class="td-bold">${u.n}</td>
+    <td><span class="badge ${scBadge[u.sec]||'badge-navy'}">${u.sec}</span></td>
+    <td style="color:var(--tx3);font-size:12px">${u.e}</td>
+    <td style="text-align:center;font-weight:700">${u.a}</td>
+    <td style="color:var(--tx3)">${u.l}</td>
+    <td><span class="badge ${u.st==='Activo'?'badge-teal':'badge-rose'}">${u.st}</span></td>
+    <td><button class="btn btn-ghost btn-sm" onclick="toast('Abriendo perfil de ${u.n}...')">Ver perfil</button></td>
+  </tr>`).join('');
+}
+
+/* ─── CHARTS ─── */
+window._C=[];
+function mkChart(id,type,data,opts={}){
+  const el=document.getElementById(id);if(!el)return;
+  try{Chart.getChart(id)?.destroy()}catch(e){}
+  const def={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:dark?'#0f1a2e':'#fff',titleColor:dark?'#e8eef8':'#0f1f3d',bodyColor:dark?'#8ea4c8':'#3d4f6e',borderColor:dark?'rgba(255,255,255,.1)':'rgba(15,31,61,.1)',borderWidth:1,cornerRadius:8,padding:10}},scales:{x:{grid:{color:dark?'rgba(255,255,255,.05)':'rgba(15,31,61,.06)'},ticks:{color:dark?'#4a607e':'#7a8aa8',font:{size:11,family:"'Plus Jakarta Sans',sans-serif"}}},y:{grid:{color:dark?'rgba(255,255,255,.05)':'rgba(15,31,61,.06)'},ticks:{color:dark?'#4a607e':'#7a8aa8',font:{size:11,family:"'Plus Jakarta Sans',sans-serif"}}}}};
+  const c=new Chart(el,{type,data,options:{...def,...opts}});
+  window._C.push(c);return c;
+}
+
+function initCharts(view){
+  const navy=dark?'rgba(78,127,255,.75)':'rgba(15,31,61,.8)';
+  const navyA=dark?'rgba(78,127,255,.12)':'rgba(15,31,61,.07)';
+  const teal=dark?'rgba(45,212,191,.75)':'rgba(13,122,106,.75)';
+  const gold=dark?'rgba(240,192,64,.75)':'rgba(196,154,30,.75)';
+  const rose=dark?'rgba(252,110,110,.75)':'rgba(197,48,48,.75)';
+  const violet='rgba(109,58,170,.75)';
+  const noScale={scales:{}};
+
+  if(view==='dash'){
+    mkChart('cWeekly','bar',{labels:['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'],datasets:[{data:[42,67,88,54,102,76,134,89],backgroundColor:navy,borderRadius:6,borderSkipped:false}]});
+    mkChart('cSector','doughnut',{labels:['Alumnado','Académico','Administrativo'],datasets:[{data:[412,289,146],backgroundColor:[navy,teal,gold],borderWidth:0,hoverOffset:7}]},{...noScale,plugins:{legend:{display:true,position:'bottom',labels:{color:dark?'#8ea4c8':'#3d4f6e',font:{size:11},padding:14,boxWidth:10}}}});
+    mkChart('cTemas','bar',{labels:['Autonomía','Derechos','Académico','Invest.','Vinc.','Transp.','Sustent.','Segur.'],datasets:[{data:[142,89,201,68,54,108,52,78],backgroundColor:[navy,teal,gold,violet,rose,teal,navy,rose],borderRadius:4,borderSkipped:false}]});
+    mkChart('cTipo','doughnut',{labels:['Nueva','Modificación','Derogación'],datasets:[{data:[389,342,116],backgroundColor:[navy,teal,rose],borderWidth:0,hoverOffset:7}]},{...noScale,plugins:{legend:{display:true,position:'bottom',labels:{color:dark?'#8ea4c8':'#3d4f6e',font:{size:11},padding:14,boxWidth:10}}}});
+  }
+  if(view==='stats'){
+    mkChart('cDaily','line',{labels:Array.from({length:30},(_,i)=>i+1+''),datasets:[{label:'Aportaciones',data:[12,18,9,24,31,28,15,22,34,28,19,41,38,25,33,47,52,44,38,56,49,61,58,43,67,72,58,64,78,89],borderColor:dark?'#4e7fff':'#0f1f3d',backgroundColor:navyA,fill:true,tension:.4,pointRadius:2,pointHoverRadius:5,borderWidth:2}]});
+  }
+  if(view==='temas'){
+    mkChart('cTemasHoriz','bar',{labels:['Régimen Académico','Autonomía y Gobernanza','Transparencia','Derechos e Inclusión','Seguridad','Investigación','Vinculación Social','Sustentabilidad'],datasets:[{data:[201,142,108,89,78,68,54,52],backgroundColor:navy,borderRadius:5,borderSkipped:false}]},{indexAxis:'y',scales:{x:{grid:{color:dark?'rgba(255,255,255,.05)':'rgba(15,31,61,.06)'},ticks:{color:dark?'#4a607e':'#7a8aa8',font:{size:11}}},y:{grid:{display:false},ticks:{color:dark?'#8ea4c8':'#3d4f6e',font:{size:11}}}}});
+  }
+  if(view==='articulos'){
+    mkChart('cArts','bar',{labels:['Art. 3º','Art. 1º','Art. 7º','Art. 5º','Art. 2º','Art. 9º','Art. 4º'],datasets:[{data:[65,64,49,50,41,38,29],backgroundColor:navy,borderRadius:5,borderSkipped:false}]});
+    mkChart('cArts2','doughnut',{labels:['Nueva aportación','Modificación','Derogación'],datasets:[{data:[389,342,116],backgroundColor:[navy,teal,rose],borderWidth:0,hoverOffset:6}]},{...noScale,plugins:{legend:{display:true,position:'bottom',labels:{color:dark?'#8ea4c8':'#3d4f6e',font:{size:11},padding:14,boxWidth:10}}}});
+  }
+}
+</script>
+</body>
+</html>
